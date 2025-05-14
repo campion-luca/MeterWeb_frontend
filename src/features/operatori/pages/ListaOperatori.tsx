@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Typography, Spin } from 'antd';
+import { Typography, Spin, Divider } from 'antd';
 import OperatorTable from '../components/OperatorTable';
 import { getOperators } from '../api/operatorsApi';
 
@@ -24,8 +24,32 @@ const ListaOperatoriPage = () => {
 
   return (
     <div style={{ padding: 24 }}>
-      <Typography.Title level={3}>Lista Operatori</Typography.Title>
-      {loading ? <Spin /> : <OperatorTable data={operators} />}
+      {/* Titolo elegante, centrato, extra bold */}
+      <div style={{ textAlign: 'center', marginBottom: 24 }}>
+        <Typography.Title
+          level={2}
+          style={{
+            marginBottom: 8,
+            fontWeight: 800,
+            fontSize: '2.2rem',
+            color: '#1f1f1f',
+          }}
+        >
+          👥 Lista Operatori
+        </Typography.Title>
+        <Typography.Paragraph type="secondary">
+          Gestisci, visualizza e ricerca gli operatori della piattaforma
+        </Typography.Paragraph>
+        <Divider />
+      </div>
+
+      {loading ? (
+        <div style={{ display: 'flex', justifyContent: 'center', padding: 40 }}>
+          <Spin size="large" />
+        </div>
+      ) : (
+        <OperatorTable data={operators} />
+      )}
     </div>
   );
 };
