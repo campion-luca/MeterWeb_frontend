@@ -1,9 +1,9 @@
 import { Table, Input, Space, Tag, Avatar, Button, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { UserOutlined, MailOutlined, PhoneOutlined, IdcardOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
+import { MailOutlined, PhoneOutlined, IdcardOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useState } from 'react';
 
-interface Operator {
+export interface Operator {
   operator_id: string;
   first_name: string;
   last_name: string;
@@ -24,15 +24,13 @@ const roleColorMap: Record<string, string> = {
   INT: 'cyan',
 };
 
-const OperatorTable = ({
-  data,
-  onEdit,
-  onDelete,
-}: {
+interface OperatorTableProps {
   data: Operator[];
-  onEdit: (record: Operator) => void;
-  onDelete: (record: Operator) => void;
-}) => {
+  onEdit: (operator: Operator) => void;
+  onDelete: (operator: Operator) => void;
+}
+
+const OperatorTable = ({ data, onEdit, onDelete }: OperatorTableProps) => {
   const [search, setSearch] = useState<string>('');
 
   const filteredData = data.filter((operator) => {

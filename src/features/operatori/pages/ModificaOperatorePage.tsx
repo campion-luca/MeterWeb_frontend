@@ -31,7 +31,7 @@ const ModificaOperatorePage = () => {
     try {
       await updateOperator(id!, values);
       message.success('Operatore aggiornato con successo');
-      navigate('/dettagli/operatori');
+      navigate('/dettagli/operatori/lista-operatori');
     } catch (error) {
       console.error('Errore aggiornamento:', error);
       message.error('Errore nell\'aggiornamento operatore. Riprova più tardi.');

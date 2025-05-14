@@ -8,7 +8,7 @@ import itIT from 'antd/locale/it_IT';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ConfigProvider locale={itIT}>
+    <ConfigProvider locale={itIT}  theme={{ inherit: true }} >
       <BrowserRouter>
         <App />
       </BrowserRouter>
