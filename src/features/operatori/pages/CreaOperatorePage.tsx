@@ -15,7 +15,7 @@ const CreaOperatorePage = () => {
     try {
       await createOperator(values);
       message.success('Operatore creato con successo');
-      navigate('/dettagli/operatori');
+      navigate('/dettagli/operatori/lista-operatori');
     } catch (error: any) {
       console.error('Errore creazione:', error);
       // Mostro a schermo l'errore personalizzato o generico
