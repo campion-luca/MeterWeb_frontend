@@ -4,25 +4,40 @@ import { createOperator } from '../api/operatorsApi';
 import { Spin, message, Typography, Card, Alert } from 'antd';
 import FormOperatore from '../components/FormOperatore';
 
+// ✅ Crea la tipizzazione corretta
+export interface OperatorPayload {
+  operator_id: string;
+  first_name: string;
+  last_name: string;
+  username: string;
+  password: string;
+  email: string;
+  phone: string;
+  role_id: string;
+}
+
 const CreaOperatorePage = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleCreate = async (values: any) => {
+  const handleCreate = async (values: OperatorPayload) => {
     setLoading(true);
     setError(null);
     try {
       await createOperator(values);
       message.success('Operatore creato con successo');
       navigate('/dettagli/operatori/lista-operatori');
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Errore creazione:', error);
-      // Mostro a schermo l'errore personalizzato o generico
-      setError(
-        error?.response?.data?.message ||
-        'Errore durante la creazione operatore. Verifica i dati e riprova.'
-      );
+      if (axios.isAxiosError(error)) {
+        setError(
+          error.response?.data?.message ||
+            'Errore durante la creazione operatore. Verifica i dati e riprova.'
+        );
+      } else {
+        setError('Errore imprevisto. Riprova.');
+      }
       message.error('Errore nella creazione operatore');
     } finally {
       setLoading(false);
