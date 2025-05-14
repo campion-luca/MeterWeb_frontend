@@ -21,7 +21,7 @@ const GlobalSearchBar = () => {
   };
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 24 }}>
+    <div style={{ display: 'flex', justifyContent: 'center'}}>
       <AutoComplete
         style={{ width: 400, maxWidth: '90%' }}
         options={allItems.map(item => ({ value: item.title }))}

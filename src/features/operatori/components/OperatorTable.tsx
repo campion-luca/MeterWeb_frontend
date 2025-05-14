@@ -1,6 +1,6 @@
-import { Table, Input, Space, Tag, Avatar } from 'antd';
+import { Table, Input, Space, Tag, Avatar, Button, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { UserOutlined, MailOutlined, PhoneOutlined, IdcardOutlined } from '@ant-design/icons';
+import { UserOutlined, MailOutlined, PhoneOutlined, IdcardOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
 import { useState } from 'react';
 
 interface Operator {
@@ -8,8 +8,8 @@ interface Operator {
   first_name: string;
   last_name: string;
   username: string;
-  email: string;
-  phone: string;
+  email?: string;
+  phone?: string;
   role: {
     role_id: string;
     role_name: string;
@@ -20,9 +20,19 @@ const roleColorMap: Record<string, string> = {
   ADM: 'volcano',
   MGR: 'geekblue',
   OP: 'green',
+  SUP: 'purple',
+  INT: 'cyan',
 };
 
-const OperatorTable = ({ data }: { data: Operator[] }) => {
+const OperatorTable = ({
+  data,
+  onEdit,
+  onDelete,
+}: {
+  data: Operator[];
+  onEdit: (record: Operator) => void;
+  onDelete: (record: Operator) => void;
+}) => {
   const [search, setSearch] = useState<string>('');
 
   const filteredData = data.filter((operator) => {
@@ -30,8 +40,8 @@ const OperatorTable = ({ data }: { data: Operator[] }) => {
     return (
       fullName.includes(search.toLowerCase()) ||
       operator.username.toLowerCase().includes(search.toLowerCase()) ||
-      operator.email.toLowerCase().includes(search.toLowerCase()) ||
-      operator.phone.toLowerCase().includes(search.toLowerCase()) ||
+      (operator.email || '').toLowerCase().includes(search.toLowerCase()) ||
+      (operator.phone || '').toLowerCase().includes(search.toLowerCase()) ||
       operator.role.role_name.toLowerCase().includes(search.toLowerCase())
     );
   });
@@ -41,6 +51,7 @@ const OperatorTable = ({ data }: { data: Operator[] }) => {
       title: 'Operatore',
       key: 'fullName',
       sorter: (a, b) => `${a.first_name} ${a.last_name}`.localeCompare(`${b.first_name} ${b.last_name}`),
+      showSorterTooltip: { title: 'Clicca per ordinare' },
       render: (_, record) => (
         <Space>
           <Avatar style={{ backgroundColor: '#1890ff' }}>
@@ -60,6 +71,7 @@ const OperatorTable = ({ data }: { data: Operator[] }) => {
       dataIndex: 'username',
       key: 'username',
       sorter: (a, b) => a.username.localeCompare(b.username),
+      showSorterTooltip: { title: 'Clicca per ordinare' },
       render: (username) => (
         <Space>
           <IdcardOutlined />
@@ -71,11 +83,12 @@ const OperatorTable = ({ data }: { data: Operator[] }) => {
       title: 'Email',
       dataIndex: 'email',
       key: 'email',
-      sorter: (a, b) => a.email.localeCompare(b.email),
+      sorter: (a, b) => (a.email || '').localeCompare(b.email || ''),
+      showSorterTooltip: { title: 'Clicca per ordinare' },
       render: (email) => (
         <Space>
           <MailOutlined />
-          {email}
+          {email || 'N/D'}
         </Space>
       ),
     },
@@ -83,11 +96,12 @@ const OperatorTable = ({ data }: { data: Operator[] }) => {
       title: 'Telefono',
       dataIndex: 'phone',
       key: 'phone',
-      sorter: (a, b) => a.phone.localeCompare(b.phone),
+      sorter: (a, b) => (a.phone || '').localeCompare(b.phone || ''),
+      showSorterTooltip: { title: 'Clicca per ordinare' },
       render: (phone) => (
         <Space>
           <PhoneOutlined />
-          {phone}
+          {phone || 'N/D'}
         </Space>
       ),
     },
@@ -95,10 +109,25 @@ const OperatorTable = ({ data }: { data: Operator[] }) => {
       title: 'Ruolo',
       key: 'role',
       sorter: (a, b) => a.role.role_name.localeCompare(b.role.role_name),
+      showSorterTooltip: { title: 'Clicca per ordinare' },
       render: (_, record) => (
         <Tag color={roleColorMap[record.role.role_id] || 'default'}>
           {record.role.role_name}
         </Tag>
+      ),
+    },
+    {
+      title: 'Azioni',
+      key: 'actions',
+      render: (_, record) => (
+        <Space size="middle">
+          <Tooltip title="Modifica">
+            <Button type="primary" icon={<EditOutlined />} onClick={() => onEdit(record)} />
+          </Tooltip>
+          <Tooltip title="Elimina">
+            <Button danger icon={<DeleteOutlined />} onClick={() => onDelete(record)} />
+          </Tooltip>
+        </Space>
       ),
     },
   ];
@@ -112,8 +141,9 @@ const OperatorTable = ({ data }: { data: Operator[] }) => {
         onChange={(e) => setSearch(e.target.value)}
       />
       <Table
+        rowKey="operator_id"
         columns={columns}
-        dataSource={filteredData.map((op) => ({ ...op, key: op.operator_id }))}
+        dataSource={filteredData}
         pagination={{ pageSize: 8 }}
         scroll={{ x: 'max-content' }}
       />
