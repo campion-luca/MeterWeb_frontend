@@ -20,7 +20,7 @@ const CardGrid = ({ items }: CardGridProps) => {
           <Col key={item.id} xs={24} sm={12} md={8}>
             <Card
               hoverable
-              cover={<img alt={item.title} src={item.image} style={{ height: 200, objectFit: 'cover' }} />}
+              cover={<img alt={item.title} src={item.image} style={{ height: 200, objectFit: 'scale-down' }} />}
               onClick={item.onClick}
             >
               <Card.Meta title={item.title} description={item.description} />
