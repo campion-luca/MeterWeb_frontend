@@ -1,14 +1,27 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { Typography, Row, Col, Card } from 'antd';
+import PageHeaderDettaglio from '../components/PageHeaderDettaglio';
 
 const contenutiPerTitle: Record<string, Array<{ id: string; title: string; description: string; path: string }>> = {
   lavorazioni: [
-    { id: 'a', title: 'Dettaglio A1', description: 'Contenuto di dettaglio A1', path: '/dettagli/lavorazioni/a' },
-    { id: 'b', title: 'Dettaglio A2', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a2' },
+    { id: 'a', title: 'Importazione Dati', description: 'Contenuto di dettaglio A1', path: '/dettagli/lavorazioni/a' },
+    { id: 'b', title: 'Stato Avanzamento', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a2' },
+    { id: 'c', title: 'Esportazione Dati', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a3' },
   ],
   carichi: [
-    { id: 'a', title: 'Dettaglio B1', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
-    { id: 'b', title: 'Dettaglio B2', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
+    { id: 'a', title: 'Creazione Carichi', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
+    { id: 'b', title: 'Assegnazione Carichi', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
+    { id: 'c', title: 'Modifica Carichi', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
+    { id: 'd', title: 'Stato Avanzamento', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
+  ],
+  visite:[
+    { id: 'a', title: 'Visualizza', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
+    { id: 'b', title: 'Storico', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
+    { id: 'c', title: 'Extra', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
+  ],
+  utenze:[
+    { id: 'a', title: 'Dettaglio', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
+    { id: 'b', title: 'Appuntamenti', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
   ],
   operatori: [
     { id: 'a', title: 'Ruoli', description: 'Contenuto di dettaglio C1', path: '/dettagli/operatori/a' },
@@ -16,41 +29,47 @@ const contenutiPerTitle: Record<string, Array<{ id: string; title: string; descr
     { id: 'c', title: 'Operatori Per Commessa', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori'},
     { id: 'd', title: 'Contratti', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori'}
   ],
-};
-
-const DettagliCard = () => {
-  const { title } = useParams<{ title: string }>();
-  const navigate = useNavigate();
-
-  const contenuti = contenutiPerTitle[title?.toLowerCase() || ''] || [];
-
-  const handleCardClick = (path: string) => {
-    navigate(path);
+  "configurazione-generale": [
+    { id: 'a', title: 'Ruoli', description: 'Contenuto di dettaglio C1', path: '/dettagli/configurazione-generale/a' },
+    { id: 'b', title: 'Lista Operatori', description: 'Lista di tutti gli Operatori', path: '/dettagli/configurazione-generale/listaoperatori' },
+    { id: 'c', title: 'Operatori Per Commessa', description: 'Lista di tutti gli operatori', path: '/dettagli/configurazione-generale' },
+    { id: 'd', title: 'Contratti', description: 'Lista di tutti gli operatori', path: '/dettagli/configurazione-generale' }
+  ]
   };
-
-  return (
-    <div style={{ padding: 24 }}>
-      <Typography.Title level={2}>Dettaglio: {title}</Typography.Title>
-
-      {contenuti.length > 0 ? (
-        <Row gutter={[16, 16]}>
-          {contenuti.map((item) => (
-            <Col key={item.id} xs={24} sm={12} md={8}>
-              <Card
-                hoverable
-                title={item.title}
-                onClick={() => handleCardClick(item.path)}
-              >
-                {item.description}
-              </Card>
-            </Col>
-          ))}
-        </Row>
-      ) : (
-        <Typography.Text>Nessun dettaglio disponibile per questa voce.</Typography.Text>
-      )}
-    </div>
-  );
-};
-
-export default DettagliCard;
+  
+  const DettagliCard = () => {
+    const { title } = useParams<{ title: string }>();
+    const navigate = useNavigate();
+  
+    const contenuti = contenutiPerTitle[title?.toLowerCase() || ''] || [];
+  
+    const handleCardClick = (path: string) => {
+      navigate(path);
+    };
+  
+    return (
+      <div style={{ padding: 24 }}>
+        <PageHeaderDettaglio title={title || ''} />
+  
+        {contenuti.length > 0 ? (
+          <Row gutter={[16, 16]}>
+            {contenuti.map((item) => (
+              <Col key={item.id} xs={24} sm={12} md={8}>
+                <Card
+                  hoverable
+                  title={item.title}
+                  onClick={() => handleCardClick(item.path)}
+                >
+                  {item.description}
+                </Card>
+              </Col>
+            ))}
+          </Row>
+        ) : (
+          <Typography.Text>Nessun dettaglio disponibile per questa voce.</Typography.Text>
+        )}
+      </div>
+    );
+  };
+  
+  export default DettagliCard;
