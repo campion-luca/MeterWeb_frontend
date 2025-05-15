@@ -1,5 +1,5 @@
 import { Button } from 'antd';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeftOutlined } from '@ant-design/icons';
 
 interface ButtonBackProps {
@@ -10,10 +10,23 @@ interface ButtonBackProps {
 
 const ButtonBack = ({ label = 'Indietro', type = 'default', danger = false }: ButtonBackProps) => {
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleBackOneLevel = () => {
+    const pathParts = location.pathname.split('/').filter(Boolean);
+    if (pathParts.length > 1) {
+      pathParts.pop();
+      const newPath = '/' + pathParts.join('/');
+      navigate(newPath);
+    } else {
+      navigate('/'); // Se già alla radice
+    }
+  };
+
   return (
     <Button
       icon={<ArrowLeftOutlined />}
-      onClick={() => navigate(-1)}
+      onClick={handleBackOneLevel}
       type={type}
       danger={danger}
     >
