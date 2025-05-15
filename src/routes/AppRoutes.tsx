@@ -6,6 +6,7 @@ import DettagliCard from '../features/dettagli/pages/DettagliCard';
 import ListaOperatori from '../features/operatori/pages/ListaOperatori';
 import CreaOperatorePage from '../features/operatori/pages/CreaOperatorePage';
 import ModificaOperatorePage from '../features/operatori/pages/ModificaOperatorePage';
+import CompanyPage from '../features/configGenerale/pages/CompanyPage';
 
 
 const AppRoutes = () => (
@@ -20,6 +21,7 @@ const AppRoutes = () => (
 
       {/* 🔥 Pagine dedicate per ogni dettaglio specifico */}
       <Route path="/dettagli/operatori/lista-operatori" element={<ListaOperatori />} />
+      <Route path='/dettagli/configurazione-generale/aziende' element={<CompanyPage />}/>
       {/* Altre pagine per ogni dettaglio specifico */}
     </Route>
   </Routes>
