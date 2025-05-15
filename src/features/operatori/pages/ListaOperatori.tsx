@@ -5,6 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import OperatorTable from '../components/OperatorTable';
 import type { Operator } from '../components/OperatorTable';
 import { PlusOutlined, ArrowLeftOutlined } from '@ant-design/icons';
+import CancelButton from '../../../components/Button/CancelButton';
+import ButtonBack from '../../../components/Button/ButtonBack';
 
 const ListaOperatoriPage = () => {
   const [operators, setOperators] = useState<Operator[]>([]);
@@ -51,9 +53,7 @@ const ListaOperatoriPage = () => {
   return (
     <div style={{ padding: 24 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
-        <Button danger icon={<ArrowLeftOutlined />} onClick={() => navigate(-1)}>
-          Indietro
-        </Button>
+        <ButtonBack danger/>
         <Button type="primary" icon={<PlusOutlined />} onClick={() => navigate('/operatori/crea')}>
           Crea Operatore
         </Button>

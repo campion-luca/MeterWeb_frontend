@@ -1,7 +1,7 @@
 import { Form, Input, Button, Select, Spin, message, Space } from 'antd';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import ButtonBack from '../../../components/Button/ButtonBack';
+import CancelButton from '../../../components/Button/CancelButton';
 
 const { Option } = Select;
 
@@ -75,7 +75,7 @@ const FormOperatore = ({ initialValues, onSubmit }: FormOperatoreProps) => {
             <Input />
           </Form.Item>
           <Form.Item label="Ruolo" name="role_id" rules={[{ required: true }]}>
-            <Select placeholder="Seleziona ruolo" placement="bottomLeft">
+            <Select placeholder="Seleziona ruolo" placement="bottomLeft"  disabled={!!initialValues} >
               {roles.map((role) => (
                 <Option key={role.role_id} value={role.role_id}>
                   {role.role_name}
@@ -86,7 +86,7 @@ const FormOperatore = ({ initialValues, onSubmit }: FormOperatoreProps) => {
 
           <Form.Item>
             <Space style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <ButtonBack label="Annulla" danger />
+            <CancelButton  />
               <Button type="primary" htmlType="submit">
                 {initialValues ? 'Aggiorna Operatore' : 'Crea Operatore'}
               </Button>

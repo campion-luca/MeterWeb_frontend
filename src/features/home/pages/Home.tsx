@@ -6,22 +6,24 @@ import { useNavigate } from 'react-router-dom';
 const { Content } = Layout;
 
 const menuItems = [
-  { id: 1, title: 'Lavorazioni', description: 'Gestione contatori acqua', image: lavoratori },
-  { id: 2, title: 'Carichi', description: 'Gestione carichi', image: lavoratori },
-  { id: 3, title: 'Operatori', description: 'Gestione letturisti', image: lavoratori },
-  { id: 4, title: 'Visite', description: 'Gestione letturisti', image: lavoratori },
-  { id: 5, title: 'Archiviazione', description: 'Gestione documenti', image: lavoratori },
-  { id: 6, title: 'Utenze', description: 'Gestione utenti e accessi', image: lavoratori },
+  { id: 1, title: 'Lavorazioni', slug: 'lavorazioni', description: 'Gestione contatori acqua', image: lavoratori },
+  { id: 2, title: 'Carichi', slug: 'carichi', description: 'Gestione carichi', image: lavoratori },
+  { id: 3, title: 'Operatori', slug: 'operatori', description: 'Gestione letturisti', image: lavoratori },
+  { id: 4, title: 'Visite', slug: 'visite', description: 'Gestione letturisti', image: lavoratori },
+  { id: 5, title: 'Archiviazione', slug: 'archiviazione', description: 'Gestione documenti', image: lavoratori },
+  { id: 6, title: 'Utenze', slug: 'utenze', description: 'Gestione utenti e accessi', image: lavoratori },
+  { id: 7, title: 'Configurazione Generale', slug: 'configurazione-generale', description: 'Gestione aziende, enti e commesse', image: lavoratori },
 ];
 
-const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-');
+
+//const slugify = (text: string) => text.toLowerCase().replace(/\s+/g, '-');
 
 const Home = () => {
   const navigate = useNavigate();
 
   const itemsWithNavigation = menuItems.map((item) => ({
     ...item,
-    onClick: () => navigate(`/dettagli/${slugify(item.title)}`),
+    onClick: () => navigate(`/dettagli/${item.slug}`),
   }));
 
   return (
