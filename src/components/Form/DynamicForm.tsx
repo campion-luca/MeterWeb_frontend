@@ -1,8 +1,8 @@
-import { Form, Input, Select, Button, Space, InputNumber, DatePicker, Upload } from 'antd';
+import { Form, Input, Select, Button, Space, InputNumber, DatePicker, Upload} from 'antd';
 import { UploadOutlined } from '@ant-design/icons';
 import { useEffect } from 'react';
-import dayjs, { Dayjs } from 'dayjs';
 import CancelButton from '../Button/CancelButton';
+import type { Rule } from 'antd/es/form';
 
 const { Option } = Select;
 
@@ -16,6 +16,7 @@ export interface DynamicFormField {
   options?: { label: string; value: string | number }[]; // per select
   disabled?: boolean;
   placeholder?: string;
+  rules?: Rule[];
 }
 
 interface DynamicFormProps<T> {
@@ -50,7 +51,10 @@ const DynamicForm = <T extends object>({
   return (
     <Form form={form} layout="vertical" onFinish={handleFinish}>
       {fields.map((field) => {
-        const rules = field.required ? [{ required: true, message: 'Campo obbligatorio' }] : [];
+           const rules: Rule[] = [
+            ...(field.required ? [{ required: true, message: 'Campo obbligatorio' }] : []),
+            ...(field.rules ?? []),
+          ];
 
         switch (field.type) {
           case 'select':

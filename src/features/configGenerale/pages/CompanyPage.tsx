@@ -41,6 +41,11 @@ const CompanyPage = () => {
       key: 'company_name',
     },
     {
+      title: 'Partita IVA',
+      dataIndex: 'tax_code',
+      key: 'tax_code',
+    },
+    {
       title: 'Email',
       dataIndex: 'email',
       key: 'email',

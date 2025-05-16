@@ -1,21 +1,63 @@
-import axios from "axios";
+import axios from 'axios';
 
+const API_BASE_URL = `${import.meta.env.VITE_API_URL}/companies`;
 
+/**
+ * Interfaccia completa di Company usata nella lista
+ */
 export interface Company {
-    company_code: string;
-    company_name: string;
-    tax_code: string;
+  company_code: string;
+  company_name: string;
+  tax_code: string;
+  email: string;
+  phone: string;
+  entities: {
+    entity_id: string;
+    entity_name: string;
     email: string;
     phone: string;
-    entities: {
-        entity_id: string;
-        entity_name: string;
-        email: string;
-        phone: string;
-    }[];
+  }[];
 }
 
-export const getCompanies = async () => {
-    const response = await axios.get(`${import.meta.env.VITE_API_URL}/companies`);
-    return response.data
+/**
+ * Interfaccia payload per create/update company (può essere più semplice rispetto alla lista)
+ */
+export interface CompanyPayload {
+  company_code: string;
+  company_name: string;
+  tax_code: string;
+  email?: string;
+  phone?: string;
 }
+
+/**
+ * Recupera tutte le aziende
+ */
+export const getCompanies = async (): Promise<Company[]> => {
+  const response = await axios.get<Company[]>(`${API_BASE_URL}`);
+  return response.data;
+};
+
+/**
+ * Recupera una azienda tramite company_code (usata in modifica)
+ */
+export const getCompanyByCode = async (companyCode: string): Promise<CompanyPayload> => {
+  const response = await axios.get<CompanyPayload>(`${API_BASE_URL}/${companyCode}`);
+  return response.data;
+};
+
+/**
+ * Aggiorna una azienda
+ */
+export const updateCompany = async (companyCode: string, data: CompanyPayload): Promise<CompanyPayload> => {
+  const response = await axios.put(`${API_BASE_URL}/${companyCode}`, data);
+  return response.data;
+};
+
+/**
+ * Crea una nuova azienda
+ */
+export const createCompany = async (data: CompanyPayload): Promise<CompanyPayload> => {
+  const response = await axios.post(`${API_BASE_URL}`, data);
+  return response.data;
+};

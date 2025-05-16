@@ -12,7 +12,9 @@ const fields: DynamicFormField[] = [
   { name: 'username', label: 'Username', type: 'text', required: true },
   { name: 'password', label: 'Password', type: 'password', required: true },
   { name: 'email', label: 'Email', type: 'email' },
-  { name: 'phone', label: 'Telefono', type: 'text' },
+  { name: 'phone', label: 'Telefono', type: 'text',  rules: [
+    { pattern: /^\d{8,15}$/, message: 'Inserisci un numero valido (8-15 cifre)' },
+  ], },
   { name: 'role_id', label: 'Ruolo', type: 'select', required: true, options: [
     { label: 'Amministratore', value: 'ADM' },
     { label: 'Manager', value: 'MGR' },
