@@ -52,7 +52,7 @@ const ListaOperatoriPage = () => {
   return (
     <div style={{ padding: 24 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
-        <ButtonBack danger/>
+        <ButtonBack danger />
         <Button type="primary" icon={<PlusOutlined />} onClick={() => navigate('/operatori/crea')}>
           Crea Operatore
         </Button>

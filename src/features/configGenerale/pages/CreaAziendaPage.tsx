@@ -23,6 +23,8 @@ const CreaAziendaPage = () => {
   const handleCreate = async (values: CompanyPayload) => {
     setLoading(true);
     setError(null);
+
+    
     try {
       await createCompany(values);
       message.success('Azienda creata con successo');
