@@ -7,6 +7,7 @@ import ListaOperatori from '../features/operatori/pages/ListaOperatori';
 import CreaOperatorePage from '../features/operatori/pages/CreaOperatorePage';
 import ModificaOperatorePage from '../features/operatori/pages/ModificaOperatorePage';
 import CompanyPage from '../features/configGenerale/pages/CompanyPage';
+import CreaAzienda from '../features/configGenerale/pages/CreaAzienda';
 
 
 const AppRoutes = () => (
@@ -22,6 +23,7 @@ const AppRoutes = () => (
       {/* 🔥 Pagine dedicate per ogni dettaglio specifico */}
       <Route path="/dettagli/operatori/lista-operatori" element={<ListaOperatori />} />
       <Route path='/dettagli/configurazione-generale/aziende' element={<CompanyPage />}/>
+      <Route path='/configurazione-generale/crea' element={<CreaAzienda />}/>
       {/* Altre pagine per ogni dettaglio specifico */}
     </Route>
   </Routes>
