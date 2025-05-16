@@ -4,8 +4,7 @@ import { getOperators, deleteOperator } from '../api/operatorsApi';
 import { useNavigate } from 'react-router-dom';
 import OperatorTable from '../components/OperatorTable';
 import type { Operator } from '../components/OperatorTable';
-import { PlusOutlined, ArrowLeftOutlined } from '@ant-design/icons';
-import CancelButton from '../../../components/Button/CancelButton';
+import { PlusOutlined } from '@ant-design/icons';
 import ButtonBack from '../../../components/Button/ButtonBack';
 
 const ListaOperatoriPage = () => {
