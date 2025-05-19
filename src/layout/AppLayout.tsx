@@ -7,7 +7,7 @@ const AppLayout = () => (
   <Layout style={{ minHeight: '100vh', flexDirection: 'column' }}>
     <AppHeader />
     {/* Contenuto dinamico */}
-    <Content style={{ padding: 24, background: '#f5f5f5', flexGrow: 1 }}>
+    <Content style={{ padding: 24, flexGrow: 1 }}>
       <Outlet />
     </Content>
   </Layout>

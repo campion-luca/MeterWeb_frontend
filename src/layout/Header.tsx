@@ -1,26 +1,43 @@
-import { Layout, Typography, Avatar, Space, Tooltip, Button } from 'antd';
+import {
+  Layout,
+  Typography,
+  Avatar,
+  Space,
+  Tooltip,
+  Button,
+  Select,
+} from 'antd';
 import { useAuth } from '../providers/AuthProvider';
 import logoFimm from '../assets/logoFimm/logo.svg';
-import { CloseCircleTwoTone } from '@ant-design/icons';
+import { CloseCircleTwoTone, BulbOutlined, BulbFilled } from '@ant-design/icons';
 import avatarDefault from '../assets/avatar.jpg';
 import { useNavigate } from 'react-router-dom';
 import GlobalSearchBar from '../components/SearchBar/GlobalSearchBar';
+import { useTheme } from '../providers/ThemeProvider';
+import { useTranslation } from 'react-i18next';
 
 const { Header } = Layout;
 
 const AppHeader = () => {
   const { username, logout } = useAuth();
   const navigate = useNavigate();
+  const { mode, toggleTheme } = useTheme();
+  const { i18n, t } = useTranslation();
 
   const handleLogout = () => {
     logout();
     navigate('/login');
   };
 
+  const handleLanguageChange = (lang: string) => {
+    i18n.changeLanguage(lang);
+    localStorage.setItem('lang', lang);
+  };
+
   return (
     <Header
       style={{
-        backgroundColor: '#ffffff',
+        backgroundColor: mode === 'dark' ? '#1f1f1f' : '#ffffff',
         display: 'flex',
         alignItems: 'center',
         padding: '0 24px',
@@ -29,21 +46,44 @@ const AppHeader = () => {
         zIndex: 1000,
       }}
     >
-      {/* Logo a sinistra */}
+      {/* Logo */}
       <Typography.Link href="/home">
         <img src={logoFimm} alt="Logo FIMM" style={{ height: 40 }} />
       </Typography.Link>
 
-      {/* SearchBar centrata con flex */}
+      {/* SearchBar centrata */}
       <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
         <GlobalSearchBar />
       </div>
 
-      {/* User info e logout a destra */}
+      {/* Lingua + Tema + User Info */}
       <Space size="middle">
+        {/* 🔤 Language Switcher */}
+        <Select
+          value={i18n.language}
+          onChange={handleLanguageChange}
+          options={[
+            { value: 'it', label: '🇮🇹 Italiano' },
+            { value: 'en', label: '🇬🇧 English' },
+            { value: 'es', label: '🇪🇸 Español' },
+            { value: 'pt', label: '🇵🇹 Português'},
+          ]}
+          style={{ width: 120 }}
+          size="small"
+        />
+
+        {/* 💡 Tema scuro/chiaro */}
+        <Tooltip title={`Tema ${mode === 'dark' ? 'chiaro' : 'scuro'}`}>
+          <Button
+            type="text"
+            icon={mode === 'dark' ? <BulbFilled /> : <BulbOutlined />}
+            onClick={toggleTheme}
+          />
+        </Tooltip>
+
         <Typography.Text strong>{username || 'Utente'}</Typography.Text>
         <Avatar src={avatarDefault} />
-        <Tooltip title="Esci">
+        <Tooltip title={t('logout') || 'Esci'}>
           <Button
             type="text"
             icon={<CloseCircleTwoTone twoToneColor="#ff4d4f" style={{ fontSize: 20 }} />}

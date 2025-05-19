@@ -1,0 +1,36 @@
+{
+    "home": {
+      "empty": "No results found",
+      "menu": [
+        {
+          "title": "Processing",
+          "description": "Water meter management"
+        },
+        {
+          "title": "Loads",
+          "description": "Load management"
+        },
+        {
+          "title": "Operators",
+          "description": "Field workers management"
+        },
+        {
+          "title": "Visits",
+          "description": "Field workers management"
+        },
+        {
+          "title": "Archive",
+          "description": "Document management"
+        },
+        {
+          "title": "Users",
+          "description": "User and access management"
+        },
+        {
+          "title": "General Configuration",
+          "description": "Companies, institutions, and jobs management"
+        }
+      ]
+    }
+  }
+  

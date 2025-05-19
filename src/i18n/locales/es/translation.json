@@ -1,0 +1,36 @@
+{
+    "home": {
+      "empty": "No se encontraron resultados",
+      "menu": [
+        {
+          "title": "Trabajos",
+          "description": "Gestión de contadores de agua"
+        },
+        {
+          "title": "Cargas",
+          "description": "Gestión de cargas"
+        },
+        {
+          "title": "Operadores",
+          "description": "Gestión de lectores"
+        },
+        {
+          "title": "Visitas",
+          "description": "Gestión de lectores"
+        },
+        {
+          "title": "Archivado",
+          "description": "Gestión de documentos"
+        },
+        {
+          "title": "Usuarios",
+          "description": "Gestión de usuarios y accesos"
+        },
+        {
+          "title": "Configuración General",
+          "description": "Gestión de empresas, entidades y encargos"
+        }
+      ]
+    }
+  }
+  

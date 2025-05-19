@@ -1,0 +1,36 @@
+{
+    "home": {
+      "empty": "Nessun risultato trovato",
+      "menu": [
+        {
+          "title": "Lavorazioni",
+          "description": "Gestione contatori acqua"
+        },
+        {
+          "title": "Carichi",
+          "description": "Gestione carichi"
+        },
+        {
+          "title": "Operatori",
+          "description": "Gestione letturisti"
+        },
+        {
+          "title": "Visite",
+          "description": "Gestione letturisti"
+        },
+        {
+          "title": "Archiviazione",
+          "description": "Gestione documenti"
+        },
+        {
+          "title": "Utenze",
+          "description": "Gestione utenti e accessi"
+        },
+        {
+          "title": "Configurazione Generale",
+          "description": "Gestione aziende, enti e commesse"
+        }
+      ]
+    }
+  }
+  

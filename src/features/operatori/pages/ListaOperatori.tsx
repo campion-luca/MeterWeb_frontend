@@ -39,7 +39,7 @@ const ListaOperatoriPage = () => {
   const handleDeleteConfirm = async () => {
     if (!selectedOperator) return;
     try {
-      await deleteOperator(selectedOperator.operator_id);
+      await deleteOperator(selectedOperator.user_number);
       message.success('Operatore eliminato');
       loadOperators();
     } catch (error) {
@@ -75,7 +75,7 @@ const ListaOperatoriPage = () => {
       ) : (
         <OperatorTable
           data={operators}
-          onEdit={(record) => navigate(`/operatori/modifica/${record.operator_id}`)}
+          onEdit={(record) => navigate(`/operatori/modifica/${record.user_number}`)}
           onDelete={(record) => handleDeleteRequest(record)}
         />
       )}
@@ -91,7 +91,7 @@ const ListaOperatoriPage = () => {
       >
         {selectedOperator && (
           <p>
-            Vuoi davvero eliminare <strong>{selectedOperator.first_name} {selectedOperator.last_name}</strong>?
+            Vuoi davvero eliminare <strong>{selectedOperator.masterData.first_name} {selectedOperator.masterData.last_name}</strong>?
           </p>
         )}
       </Modal>

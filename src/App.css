@@ -1,10 +1,18 @@
-html, body, #root {
+/* App.css */
+html,
+body,
+#root {
   height: 100%;
   margin: 0;
   padding: 0;
 }
 
+/* Imposta i font e fallback */
 body {
-  font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
-  background-color: #f5f5f5;
+  @apply font-sans bg-white text-black;
+}
+
+/* Quando è attiva la classe .dark su html */
+.dark body {
+  @apply bg-gray-900 text-white;
 }
