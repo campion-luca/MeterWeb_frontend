@@ -6,7 +6,6 @@ import { createCompany } from '../api/companiesAPi';
 import type { CompanyPayload } from '../api/companiesAPi';
 
 const fields: DynamicFormField[] = [
-  { name: 'company_code', label: 'Codice Azienda', type: 'text', required: true },
   { name: 'company_name', label: 'Nome Azienda', type: 'text', required: true },
   { name: 'tax_code', label: 'Partita IVA', type: 'text', required: true },
   { name: 'email', label: 'Email', type: 'email' },

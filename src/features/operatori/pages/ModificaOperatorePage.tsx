@@ -3,26 +3,55 @@ import { useEffect, useState } from 'react';
 import { getOperatorById, updateOperator } from '../api/operatorsApi';
 import { Spin, message, Typography, Card, Alert } from 'antd';
 import DynamicForm, { type DynamicFormField } from '../../../components/Form/DynamicForm';
-import type { OperatorPayload } from '../../../types/operators';
+
+interface OperatorPayload {
+  username: string;
+  is_active: boolean;
+  role: {
+    role_id: number;
+  };
+  masterData: {
+    first_name: string;
+    last_name: string;
+    email?: string;
+    phone?: string;
+    country?: string;
+    province?: string;
+    city?: string;
+    address?: string;
+    street_number?: string;
+  };
+}
 
 const fields: DynamicFormField[] = [
-  { name: 'operator_id', label: 'ID Operatore', type: 'text', required: true, disabled: true },
+  { name: 'username', label: 'Username', type: 'text', required: true, disabled: true },
   { name: 'first_name', label: 'Nome', type: 'text', required: true },
   { name: 'last_name', label: 'Cognome', type: 'text', required: true },
-  { name: 'username', label: 'Username', type: 'text', required: true },
   { name: 'email', label: 'Email', type: 'email' },
   { name: 'phone', label: 'Telefono', type: 'text' },
-  { name: 'role_id', label: 'Ruolo', type: 'select', required: true, disabled: true, options: [
-    { label: 'Amministratore', value: 'ADM' },
-    { label: 'Manager', value: 'MGR' },
-    { label: 'Operatore', value: 'OP' },
-  ] },
+  { name: 'country', label: 'Nazione', type: 'text' },
+  { name: 'province', label: 'Provincia', type: 'text' },
+  { name: 'city', label: 'Città', type: 'text' },
+  { name: 'address', label: 'Via', type: 'text' },
+  { name: 'street_number', label: 'Civico', type: 'text' },
+  {
+    name: 'role_id',
+    label: 'Ruolo',
+    type: 'select',
+    required: true,
+    disabled: true,
+    options: [
+      { label: 'Super Admin', value: 1 },
+      { label: 'Amministratore', value: 2 },
+      { label: 'Manager', value: 3 },
+    ],
+  },
 ];
 
 const ModificaOperatorePage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [operator, setOperator] = useState<OperatorPayload | null>(null);
+  const [operator, setOperator] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,12 +60,16 @@ const ModificaOperatorePage = () => {
       try {
         const data = await getOperatorById(id!);
         setOperator({
-          operator_id: data.operator_id,
-          first_name: data.first_name,
-          last_name: data.last_name,
           username: data.username,
-          email: data.email,
-          phone: data.phone,
+          first_name: data.masterData.first_name,
+          last_name: data.masterData.last_name,
+          email: data.masterData.email,
+          phone: data.masterData.phone,
+          country: data.masterData.country,
+          province: data.masterData.province,
+          city: data.masterData.city,
+          address: data.masterData.address,
+          street_number: data.masterData.street_number,
           role_id: data.role.role_id,
         });
       } catch {
@@ -49,13 +82,32 @@ const ModificaOperatorePage = () => {
     if (id) loadOperator();
   }, [id]);
 
-  const handleUpdate = async (values: OperatorPayload) => {
+  const handleUpdate = async (values: any) => {
     try {
-      await updateOperator(id!, values);
+      const payload: OperatorPayload = {
+        username: values.username,
+        is_active: true,
+        role: {
+          role_id: values.role_id,
+        },
+        masterData: {
+          first_name: values.first_name,
+          last_name: values.last_name,
+          email: values.email,
+          phone: values.phone,
+          country: values.country,
+          province: values.province,
+          city: values.city,
+          address: values.address,
+          street_number: values.street_number,
+        },
+      };
+
+      await updateOperator(id!, payload);
       message.success('Operatore aggiornato con successo');
       navigate('/dettagli/operatori/lista-operatori');
     } catch {
-      message.error('Errore nell\'aggiornamento operatore. Riprova più tardi.');
+      message.error("Errore nell'aggiornamento operatore. Riprova più tardi.");
     }
   };
 
@@ -66,10 +118,14 @@ const ModificaOperatorePage = () => {
           ✏️ Modifica Operatore
         </Typography.Title>
 
-        {loading ? <Spin size="large" /> : error ? <Alert message={error} type="error" showIcon /> : (
-          <DynamicForm<OperatorPayload>
+        {loading ? (
+          <Spin size="large" />
+        ) : error ? (
+          <Alert message={error} type="error" showIcon />
+        ) : (
+          <DynamicForm<any>
             fields={fields}
-            initialValues={operator!}
+            initialValues={operator}
             onSubmit={handleUpdate}
             onCancel={() => navigate(-1)}
             submitLabel="Aggiorna Operatore"

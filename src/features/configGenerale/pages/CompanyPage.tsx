@@ -30,11 +30,7 @@ const CompanyPage = () => {
   }, []);
 
   const columns = [
-    {
-      title: 'Codice Azienda',
-      dataIndex: 'company_code',
-      key: 'company_code',
-    },
+ 
     {
       title: 'Nome Azienda',
       dataIndex: 'company_name',
@@ -77,7 +73,7 @@ const CompanyPage = () => {
       <GenericTable
         dataSource={companies}
         columns={columns}
-        rowKey="company_code"
+        rowKey="company_name"
         pageSize={5}
       />
     </div>

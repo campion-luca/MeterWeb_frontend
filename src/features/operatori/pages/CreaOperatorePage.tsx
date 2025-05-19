@@ -3,41 +3,63 @@ import { useState } from 'react';
 import { createOperator } from '../api/operatorsApi';
 import { Spin, message, Typography, Card, Alert } from 'antd';
 import DynamicForm, { type DynamicFormField } from '../../../components/Form/DynamicForm';
-import type { OperatorPayload } from '../../../types/operators';
+
+interface OperatorPayload {
+  username: string;
+  password: string;
+  role_id: number;
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone: string;
+  country: string;
+  province: string;
+  city: string;
+  address: string;
+  street_number: string;
+}
 
 const fields: DynamicFormField[] = [
-  { name: 'operator_id', label: 'ID Operatore', type: 'text', required: true },
-  { name: 'first_name', label: 'Nome', type: 'text', required: true },
-  { name: 'last_name', label: 'Cognome', type: 'text', required: true },
   { name: 'username', label: 'Username', type: 'text', required: true },
   { name: 'password', label: 'Password', type: 'password', required: true },
-  { name: 'email', label: 'Email', type: 'email' },
-  { name: 'phone', label: 'Telefono', type: 'text',  rules: [
-    { pattern: /^\d{8,15}$/, message: 'Inserisci un numero valido (8-15 cifre)' },
-  ], },
-  { name: 'role_id', label: 'Ruolo', type: 'select', required: true, options: [
-    { label: 'Amministratore', value: 'ADM' },
-    { label: 'Manager', value: 'MGR' },
-    { label: 'Operatore', value: 'OP' },
-  ] },
+  {
+    name: 'role_id',
+    label: 'Ruolo',
+    type: 'select',
+    required: true,
+    options: [
+      { label: 'Super Admin', value: 1 },
+      { label: 'Amministratore', value: 2 },
+      { label: 'Manager', value: 3 },
+    ],
+  },
+  { name: 'first_name', label: 'Nome', type: 'text', required: true },
+  { name: 'last_name', label: 'Cognome', type: 'text', required: true },
+  { name: 'email', label: 'Email', type: 'email', required: true },
+  { name: 'phone', label: 'Telefono', type: 'text', required: true },
+  { name: 'country', label: 'Nazione', type: 'text', required: true },
+  { name: 'province', label: 'Provincia', type: 'text', required: true },
+  { name: 'city', label: 'Città', type: 'text', required: true },
+  { name: 'address', label: 'Via', type: 'text', required: true },
+  { name: 'street_number', label: 'Civico', type: 'text', required: true },
 ];
 
 const CreaOperatorePage = () => {
   const navigate = useNavigate();
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleCreate = async (values: OperatorPayload) => {
     setLoading(true);
     setError(null);
     try {
-      await createOperator(values);
+      await createOperator({ operator: values }); // 👈 payload annidato
       message.success('Operatore creato con successo');
       navigate('/dettagli/operatori/lista-operatori');
-    } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } } };
-      setError(err.response?.data?.message || 'Errore durante la creazione operatore.');
-      message.error('Errore nella creazione operatore');
+    } catch (error: any) {
+      const errMsg = error?.response?.data?.message || 'Errore durante la creazione operatore.';
+      setError(errMsg);
+      message.error(errMsg);
     } finally {
       setLoading(false);
     }
@@ -50,9 +72,13 @@ const CreaOperatorePage = () => {
           ➕ Crea Nuovo Operatore
         </Typography.Title>
 
-        {error && <Alert message="Errore" description={error} type="error" showIcon style={{ marginBottom: 16 }} />}
+        {error && (
+          <Alert message="Errore" description={error} type="error" showIcon style={{ marginBottom: 16 }} />
+        )}
 
-        {loading ? <Spin size="large" /> : (
+        {loading ? (
+          <Spin size="large" />
+        ) : (
           <DynamicForm<OperatorPayload>
             fields={fields}
             onSubmit={handleCreate}

@@ -11,13 +11,7 @@ interface CompanyTableProps {
 
 const CompanyTable = ({ data, onEdit, onDelete }: CompanyTableProps) => {
   const columns: ColumnsType<Company> = [
-    {
-      title: 'Codice Azienda',
-      dataIndex: 'company_code',
-      key: 'company_code',
-      sorter: (a, b) => a.company_code.localeCompare(b.company_code),
-      showSorterTooltip: { title: 'Clicca per ordinare' },
-    },
+
     {
       title: 'Nome Azienda',
       dataIndex: 'company_name',
