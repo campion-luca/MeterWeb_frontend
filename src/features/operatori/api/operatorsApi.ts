@@ -21,3 +21,8 @@ export const updateOperator = async (user_id: string, data: any) => {
 export const deleteOperator = async (user_id: string) => {
   await axios.delete(`${import.meta.env.VITE_API_URL}/operators/${user_id}`);
 };
+
+export const getRoles = async () => {
+  const response = await axios.get(`${import.meta.env.VITE_API_URL}/roles`);
+  return response.data;
+};
