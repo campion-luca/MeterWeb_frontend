@@ -36,18 +36,28 @@ const ListaOperatoriPage = () => {
     setDeleteModalVisible(true);
   };
 
+
   const handleDeleteConfirm = async () => {
     if (!selectedOperator) return;
+  
+    const userId = selectedOperator.masterData?.user_id;
+    if (!userId) {
+      message.error('ID operatore mancante o non valido.');
+      return;
+    }
+  
     try {
-      await deleteOperator(selectedOperator.user_number);
+      await deleteOperator(userId);
       message.success('Operatore eliminato');
-      loadOperators();
-    } catch (error) {
-      message.error('Errore durante l\'eliminazione operatore.');
-    } finally {
+      await loadOperators(); // aspetta il refresh
       setDeleteModalVisible(false);
+      setSelectedOperator(null); // reset
+    } catch (error) {
+      console.error('Errore durante eliminazione:', error);
+      message.error("Errore durante l'eliminazione operatore.");
     }
   };
+  
 
   return (
     <div style={{ padding: 24 }}>
@@ -75,7 +85,7 @@ const ListaOperatoriPage = () => {
       ) : (
         <OperatorTable
           data={operators}
-          onEdit={(record) => navigate(`/operatori/modifica/${String(record.masterData.user_id)}`)}
+          onEdit={(record) => navigate(`/operatori/modifica/${String(record.user_id)}`)}
           onDelete={(record) => handleDeleteRequest(record)}
         />
       )}
@@ -89,11 +99,17 @@ const ListaOperatoriPage = () => {
         okButtonProps={{ danger: true }}
         cancelText="Annulla"
       >
-        {selectedOperator && (
-          <p>
-            Vuoi davvero eliminare <strong>{selectedOperator.masterData.first_name} {selectedOperator.masterData.last_name}</strong>?
-          </p>
-        )}
+{selectedOperator && (
+  <p>
+    Vuoi davvero eliminare{' '}
+    <strong>
+      {selectedOperator.masterData?.first_name ?? 'operatore senza nome'}
+    </strong>
+    ?
+  </p>
+)}
+
+
       </Modal>
     </div>
   );

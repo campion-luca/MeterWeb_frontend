@@ -7,9 +7,7 @@ import DynamicForm, { type DynamicFormField } from '../../../components/Form/Dyn
 interface OperatorPayload {
   username: string;
   is_active: boolean;
-  user_number: string;
   role: { role_id: number };
-  masterData: {
     first_name: string;
     last_name: string;
     email?: string;
@@ -19,12 +17,11 @@ interface OperatorPayload {
     city?: string;
     address?: string;
     street_number?: string;
-  };
 }
 
 const fields: DynamicFormField[] = [
+  { name: 'user_id', label: 'id', type: 'text', disabled:true },
   { name: 'username', label: 'Username', type: 'text', required: true }, // ora modificabile
-  { name: 'user_number', label: 'Matricola', type: 'text', required: true },
   { name: 'first_name', label: 'Nome', type: 'text', required: true },
   { name: 'last_name', label: 'Cognome', type: 'text', required: true },
   { name: 'email', label: 'Email', type: 'email' },
@@ -79,7 +76,6 @@ const ModificaOperatorePage = () => {
 
         const initialValues = {
           username: data.username,
-          user_number: data.user_number,
           first_name: md.first_name,
           last_name: md.last_name,
           email: md.email,
@@ -107,10 +103,8 @@ const ModificaOperatorePage = () => {
   const handleUpdate = async (values: Record<string, any>) => {
     const payload: OperatorPayload = {
       username: values.username,
-      user_number: values.user_number,
       is_active: true,
       role: { role_id: values.role_id },
-      masterData: {
         first_name: values.first_name,
         last_name: values.last_name,
         email: values.email,
@@ -120,7 +114,6 @@ const ModificaOperatorePage = () => {
         city: values.city,
         address: values.address,
         street_number: values.street_number,
-      },
     };
 
     try {
