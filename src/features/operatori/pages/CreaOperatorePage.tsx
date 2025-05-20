@@ -4,10 +4,11 @@ import { createOperator } from '../api/operatorsApi';
 import { Spin, message, Typography, Card, Alert } from 'antd';
 import DynamicForm, { type DynamicFormField } from '../../../components/Form/DynamicForm';
 
-interface OperatorPayload {
+export interface OperatorPayload {
   username: string;
   password: string;
   role_id: number;
+  user_number: string;
   first_name: string;
   last_name: string;
   email: string;
@@ -20,6 +21,7 @@ interface OperatorPayload {
 }
 
 const fields: DynamicFormField[] = [
+  { name: 'user_number', label: 'Matricola', type: 'text', required: true },
   { name: 'username', label: 'Username', type: 'text', required: true },
   { name: 'password', label: 'Password', type: 'password', required: true },
   {
@@ -53,13 +55,19 @@ const CreaOperatorePage = () => {
     setLoading(true);
     setError(null);
     try {
-      await createOperator({ operator: values }); // 👈 payload annidato
+      const payload = {
+        ...values,
+        is_active: true, // ✅ aggiunto manualmente
+      };
+      await createOperator(payload);
       message.success('Operatore creato con successo');
       navigate('/dettagli/operatori/lista-operatori');
-    } catch (error: any) {
-      const errMsg = error?.response?.data?.message || 'Errore durante la creazione operatore.';
-      setError(errMsg);
-      message.error(errMsg);
+    } catch (err: unknown) {
+      const errorMessage =
+        (err as any)?.response?.data?.message ||
+        'Errore durante la creazione operatore.';
+      setError(errorMessage);
+      message.error(errorMessage);
     } finally {
       setLoading(false);
     }
@@ -73,11 +81,19 @@ const CreaOperatorePage = () => {
         </Typography.Title>
 
         {error && (
-          <Alert message="Errore" description={error} type="error" showIcon style={{ marginBottom: 16 }} />
+          <Alert
+            message="Errore"
+            description={error}
+            type="error"
+            showIcon
+            style={{ marginBottom: 16 }}
+          />
         )}
 
         {loading ? (
-          <Spin size="large" />
+          <div style={{ display: 'flex', justifyContent: 'center', padding: 40 }}>
+            <Spin size="large" />
+          </div>
         ) : (
           <DynamicForm<OperatorPayload>
             fields={fields}

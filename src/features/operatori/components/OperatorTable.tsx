@@ -1,6 +1,13 @@
 import { Table, Input, Space, Tag, Avatar, Button, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { MailOutlined, PhoneOutlined, IdcardOutlined, EditOutlined, DeleteOutlined, EnvironmentOutlined } from '@ant-design/icons';
+import {
+  MailOutlined,
+  PhoneOutlined,
+  IdcardOutlined,
+  EditOutlined,
+  DeleteOutlined,
+  EnvironmentOutlined
+} from '@ant-design/icons';
 import { useState } from 'react';
 
 export interface Operator {
@@ -13,6 +20,7 @@ export interface Operator {
     role_name: string;
   };
   masterData: {
+    user_id: string;
     first_name: string;
     last_name: string;
     email: string;
@@ -22,7 +30,7 @@ export interface Operator {
     city: string;
     address: string;
     street_number: string;
-  };
+  } | null; // importante: potrebbe essere null!
 }
 
 const roleColorMap: Record<string, string> = {
@@ -42,13 +50,13 @@ const OperatorTable = ({ data, onEdit, onDelete }: OperatorTableProps) => {
   const [search, setSearch] = useState<string>('');
 
   const filteredData = data.filter((operator) => {
-    const fullName = `${operator.masterData.first_name} ${operator.masterData.last_name}`.toLowerCase();
+    const fullName = `${operator.masterData?.first_name ?? ''} ${operator.masterData?.last_name ?? ''}`.toLowerCase();
     return (
       fullName.includes(search.toLowerCase()) ||
       operator.username.toLowerCase().includes(search.toLowerCase()) ||
-      (operator.masterData.email || '').toLowerCase().includes(search.toLowerCase()) ||
-      (operator.masterData.phone || '').toLowerCase().includes(search.toLowerCase()) ||
-      operator.role.role_name.toLowerCase().includes(search.toLowerCase())
+      (operator.masterData?.email || '').toLowerCase().includes(search.toLowerCase()) ||
+      (operator.masterData?.phone || '').toLowerCase().includes(search.toLowerCase()) ||
+      (operator.role?.role_name || '').toLowerCase().includes(search.toLowerCase())
     );
   });
 
@@ -56,16 +64,22 @@ const OperatorTable = ({ data, onEdit, onDelete }: OperatorTableProps) => {
     {
       title: 'Operatore',
       key: 'fullName',
-      sorter: (a, b) => `${a.masterData.first_name} ${a.masterData.last_name}`.localeCompare(`${b.masterData.first_name} ${b.masterData.last_name}`),
+      sorter: (a, b) => {
+        const nameA = `${a.masterData?.first_name ?? ''} ${a.masterData?.last_name ?? ''}`;
+        const nameB = `${b.masterData?.first_name ?? ''} ${b.masterData?.last_name ?? ''}`;
+        return nameA.localeCompare(nameB);
+      },
       showSorterTooltip: { title: 'Clicca per ordinare' },
       render: (_, record) => (
         <Space>
           <Avatar style={{ backgroundColor: '#1890ff' }}>
-            {record.masterData.first_name.charAt(0)}
-            {record.masterData.last_name.charAt(0)}
+            {record.masterData?.first_name?.charAt(0) ?? '?'}
+            {record.masterData?.last_name?.charAt(0) ?? ''}
           </Avatar>
           <div>
-            <strong>{record.masterData.first_name} {record.masterData.last_name}</strong>
+            <strong>
+              {record.masterData?.first_name ?? 'N/D'} {record.masterData?.last_name ?? ''}
+            </strong>
             <br />
             <small>Matricola: {record.user_number}</small>
           </div>
@@ -88,63 +102,66 @@ const OperatorTable = ({ data, onEdit, onDelete }: OperatorTableProps) => {
     {
       title: 'Email',
       key: 'email',
-      sorter: (a, b) => (a.masterData.email || '').localeCompare(b.masterData.email || ''),
+      sorter: (a, b) => (a.masterData?.email ?? '').localeCompare(b.masterData?.email ?? ''),
       showSorterTooltip: { title: 'Clicca per ordinare' },
       render: (_, record) => (
         <Space>
           <MailOutlined />
-          {record.masterData.email || 'N/D'}
+          {record.masterData?.email || 'N/D'}
         </Space>
       ),
     },
     {
       title: 'Telefono',
       key: 'phone',
-      sorter: (a, b) => (a.masterData.phone || '').localeCompare(b.masterData.phone || ''),
+      sorter: (a, b) => (a.masterData?.phone ?? '').localeCompare(b.masterData?.phone ?? ''),
       showSorterTooltip: { title: 'Clicca per ordinare' },
       render: (_, record) => (
         <Space>
           <PhoneOutlined />
-          {record.masterData.phone || 'N/D'}
+          {record.masterData?.phone || 'N/D'}
         </Space>
       ),
     },
     {
       title: 'Indirizzo',
       key: 'address',
-      sorter: (a, b) => `${a.masterData.address} ${a.masterData.street_number}`.localeCompare(`${b.masterData.address} ${b.masterData.street_number}`),
+      sorter: (a, b) =>
+        `${a.masterData?.address ?? ''} ${a.masterData?.street_number ?? ''}`.localeCompare(
+          `${b.masterData?.address ?? ''} ${b.masterData?.street_number ?? ''}`
+        ),
       render: (_, record) => (
         <Space>
           <EnvironmentOutlined />
-          {record.masterData.address} {record.masterData.street_number}
+          {record.masterData?.address ?? 'N/D'} {record.masterData?.street_number ?? ''}
         </Space>
       ),
     },
     {
       title: 'Città',
       key: 'city',
-      sorter: (a, b) => a.masterData.city.localeCompare(b.masterData.city),
-      render: (_, record) => record.masterData.city,
+      sorter: (a, b) => (a.masterData?.city ?? '').localeCompare(b.masterData?.city ?? ''),
+      render: (_, record) => record.masterData?.city ?? 'N/D',
     },
     {
       title: 'Provincia',
       key: 'province',
-      sorter: (a, b) => a.masterData.province.localeCompare(b.masterData.province),
-      render: (_, record) => record.masterData.province,
+      sorter: (a, b) => (a.masterData?.province ?? '').localeCompare(b.masterData?.province ?? ''),
+      render: (_, record) => record.masterData?.province ?? 'N/D',
     },
     {
       title: 'Nazione',
       key: 'country',
-      sorter: (a, b) => a.masterData.country.localeCompare(b.masterData.country),
-      render: (_, record) => record.masterData.country,
+      sorter: (a, b) => (a.masterData?.country ?? '').localeCompare(b.masterData?.country ?? ''),
+      render: (_, record) => record.masterData?.country ?? 'N/D',
     },
     {
       title: 'Ruolo',
       key: 'role',
-      sorter: (a, b) => a.role.role_name.localeCompare(b.role.role_name),
+      sorter: (a, b) => (a.role?.role_name ?? '').localeCompare(b.role?.role_name ?? ''),
       render: (_, record) => (
-        <Tag color={roleColorMap[record.role.role_name] || 'default'}>
-          {record.role.role_name}
+        <Tag color={roleColorMap[record.role?.role_name] || 'default'}>
+          {record.role?.role_name ?? 'N/D'}
         </Tag>
       ),
     },
@@ -174,7 +191,7 @@ const OperatorTable = ({ data, onEdit, onDelete }: OperatorTableProps) => {
         onChange={(e) => setSearch(e.target.value)}
       />
       <Table
-        rowKey="user_number"
+        rowKey={(record) => record.user_number ?? record.username ?? record.masterData?.user_id ?? ''}
         columns={columns}
         dataSource={filteredData}
         pagination={{ pageSize: 8 }}

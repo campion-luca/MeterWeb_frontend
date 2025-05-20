@@ -29,6 +29,5 @@ export const menuItems = [
       { id: 'b', title: 'Storico Visite', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori/visite'},
       { id: 'c', title: 'Visite Extra', description: 'Lista di tutti gli operatori', path: '/dettagli/visite'},
   ],
-  
   };
   

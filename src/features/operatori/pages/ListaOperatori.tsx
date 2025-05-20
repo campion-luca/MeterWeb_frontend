@@ -75,7 +75,7 @@ const ListaOperatoriPage = () => {
       ) : (
         <OperatorTable
           data={operators}
-          onEdit={(record) => navigate(`/operatori/modifica/${record.user_number}`)}
+          onEdit={(record) => navigate(`/operatori/modifica/${String(record.masterData.user_id)}`)}
           onDelete={(record) => handleDeleteRequest(record)}
         />
       )}
