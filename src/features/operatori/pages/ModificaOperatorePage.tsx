@@ -20,7 +20,6 @@ interface OperatorPayload {
 }
 
 const fields: DynamicFormField[] = [
-  { name: 'user_id', label: 'id', type: 'text', disabled:true },
   { name: 'username', label: 'Username', type: 'text', required: true }, // ora modificabile
   { name: 'first_name', label: 'Nome', type: 'text', required: true },
   { name: 'last_name', label: 'Cognome', type: 'text', required: true },
