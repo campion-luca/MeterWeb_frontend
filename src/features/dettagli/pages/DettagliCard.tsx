@@ -27,7 +27,7 @@ const contenutiPerTitle: Record<string, Array<{ id: string; title: string; descr
     { id: 'a', title: 'Ruoli', description: 'Contenuto di dettaglio C1', path: '/dettagli/operatori/aziende' },
     { id: 'b', title: 'Lista Operatori', description: 'Lista di tutti gli Operatori', path: '/dettagli/operatori/lista-operatori' },
     { id: 'c', title: 'Operatori Per Commessa', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori'},
-    { id: 'd', title: 'Contratti', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori'}
+    { id: 'd', title: 'Contratti', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori/contratti'}
   ],
   "configurazione-generale": [
     { id: 'a', title: 'Adiende Di Lettura', description: 'Contenuto di dettaglio C1', path: '/dettagli/configurazione-generale/aziende' },
