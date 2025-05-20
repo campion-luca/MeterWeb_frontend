@@ -6,18 +6,14 @@ const API_BASE_URL = `${import.meta.env.VITE_API_URL}/companies`;
  * Interfaccia completa di Company usata nella lista
  */
 export interface Company {
+  company_id: number; // ✅ ID primario per routing/API
   company_code: string;
   company_name: string;
   tax_code: string;
-  email: string;
-  phone: string;
-  entities: {
-    entity_id: string;
-    entity_name: string;
-    email: string;
-    phone: string;
-  }[];
+  email?: string;
+  phone?: string;
 }
+
 
 /**
  * Interfaccia payload per create/update company (può essere più semplice rispetto alla lista)
@@ -49,8 +45,8 @@ export const getCompanyByCode = async (companyCode: string): Promise<CompanyPayl
 /**
  * Aggiorna una azienda
  */
-export const updateCompany = async (companyCode: string, data: CompanyPayload): Promise<CompanyPayload> => {
-  const response = await axios.put(`${API_BASE_URL}/${companyCode}`, data);
+export const updateCompany = async (companyId: string, data: CompanyPayload): Promise<CompanyPayload> => {
+  const response = await axios.put(`${API_BASE_URL}/${companyId}`, data);
   return response.data;
 };
 
@@ -60,4 +56,11 @@ export const updateCompany = async (companyCode: string, data: CompanyPayload): 
 export const createCompany = async (data: CompanyPayload): Promise<CompanyPayload> => {
   const response = await axios.post(`${API_BASE_URL}`, data);
   return response.data;
+};
+
+/*
+*Elimina Azienda
+*/ 
+export const deleteCompany = async (companyId: number): Promise<void> => {
+  await axios.delete(`${API_BASE_URL}/${companyId}`);
 };
