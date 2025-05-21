@@ -12,6 +12,9 @@ import ModificaAziendaPage from '../features/configGenerale/pages/ModificaAziend
 import ContrattiPage from '../features/contratti/pages/ContrattiPage';
 import CreaContrattoPage from '../features/contratti/pages/CreaContrattoPage';
 import ModificaContrattiPage from '../features/contratti/pages/ModificaContrattiPage';
+import RuoliPage from '../features/ruoli/pages/RuoliPage';
+import ListaEntiPage from '../features/enti/pages/ListaEntiPage';
+import CreaEntePage from '../features/enti/pages/CreaEntePage';
 
 
 const AppRoutes = () => (
@@ -34,6 +37,9 @@ const AppRoutes = () => (
       <Route path='/contratti/crea' element={<CreaContrattoPage/>}/>
       <Route path='/contratti/modifica/:id' element={<ModificaContrattiPage />}/>
 
+      <Route path='/dettagli/operatori/ruoli' element={<RuoliPage />}/>
+      <Route path='/dettagli/configurazione-generale/enti' element={<ListaEntiPage />}/>
+      <Route path='enti/crea' element={<CreaEntePage />}/>
       {/* Altre pagine per ogni dettaglio specifico */}
     </Route>
   </Routes>

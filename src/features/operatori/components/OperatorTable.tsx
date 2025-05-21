@@ -37,8 +37,9 @@ export interface Operator {
 const roleColorMap: Record<string, string> = {
   SUPERADMIN: 'volcano',
   ADMIN: 'geekblue',
-  MANAGER: 'green',
-  USER: 'purple',
+  SUPERVISOR: 'green',
+  OPERATOR: 'purple',
+  VISITOR: 'blue'
 };
 
 interface OperatorTableProps {
