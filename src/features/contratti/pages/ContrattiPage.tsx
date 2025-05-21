@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Typography, Divider, Button, Modal, Spin, message } from 'antd';
+import { Typography, Divider, Button, Modal, Spin, message, Input } from 'antd';
 import { getContracts, deleteContract, type Contract } from '../api/contrattiApi';
 import ContractTable from '../components/ContractTable';
 import { useNavigate } from 'react-router-dom';
@@ -11,6 +11,7 @@ const ContrattiPage = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [selectedContract, setSelectedContract] = useState<Contract | null>(null);
   const [deleteModalVisible, setDeleteModalVisible] = useState<boolean>(false);
+  const [search, setSearch] = useState('');
   const navigate = useNavigate();
 
   const loadContracts = async () => {
@@ -30,7 +31,7 @@ const ContrattiPage = () => {
   }, []);
 
   const handleEdit = (contract: Contract) => {
-    navigate(`/contratti/modifica/${contract.contract_id}`);
+    navigate(`/contratti/modifica/${contract.employment_contract_id}`);
   };
 
   const handleDeleteRequest = (contract: Contract) => {
@@ -41,7 +42,7 @@ const ContrattiPage = () => {
   const handleDeleteConfirm = async () => {
     if (!selectedContract) return;
     try {
-      await deleteContract(selectedContract.contract_id.toString());
+      await deleteContract(Number(selectedContract.employment_contract_id));
       message.success('Contratto eliminato con successo');
       loadContracts();
     } catch (err) {
@@ -51,6 +52,20 @@ const ContrattiPage = () => {
       setSelectedContract(null);
     }
   };
+
+  const filteredContracts = contracts.filter((c) => {
+    const nome = c.user?.masterData?.first_name ?? '';
+    const cognome = c.user?.masterData?.last_name ?? '';
+    const matricola = c.user?.user_number ?? '';
+    const stato = c.is_active ? 'attivo' : 'terminato';
+  
+    return (
+      `${nome} ${cognome}`.toLowerCase().includes(search.toLowerCase()) ||
+      matricola.toLowerCase().includes(search.toLowerCase()) ||
+      stato.includes(search.toLowerCase())
+    );
+  });
+  
 
   return (
     <div style={{ padding: 24 }}>
@@ -71,11 +86,18 @@ const ContrattiPage = () => {
         <Divider />
       </div>
 
+      <Input.Search
+        placeholder="Cerca per nome o matricola..."
+        allowClear
+        style={{ width: 400, marginBottom: 16 }}
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
       {loading ? (
         <Spin size="large" style={{ display: 'block', margin: '0 auto' }} />
       ) : (
         <ContractTable
-          data={contracts}
+          data={filteredContracts}
           onEdit={handleEdit}
           onDelete={handleDeleteRequest}
         />
@@ -94,7 +116,7 @@ const ContrattiPage = () => {
           <p>
             Vuoi davvero eliminare il contratto associato a{' '}
             <strong>
-              {selectedContract.user?.first_name} {selectedContract.user?.last_name}
+              {selectedContract.user?.masterData?.first_name} {selectedContract.user?.masterData?.last_name}
             </strong>?
           </p>
         )}

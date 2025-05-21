@@ -11,6 +11,7 @@ import CreaAziendaPage from '../features/configGenerale/pages/CreaAziendaPage';
 import ModificaAziendaPage from '../features/configGenerale/pages/ModificaAziendaPage';
 import ContrattiPage from '../features/contratti/pages/ContrattiPage';
 import CreaContrattoPage from '../features/contratti/pages/CreaContrattoPage';
+import ModificaContrattiPage from '../features/contratti/pages/ModificaContrattiPage';
 
 
 const AppRoutes = () => (
@@ -31,6 +32,7 @@ const AppRoutes = () => (
 
       <Route path='/dettagli/operatori/contratti' element={<ContrattiPage />}/>
       <Route path='/contratti/crea' element={<CreaContrattoPage/>}/>
+      <Route path='/contratti/modifica/:id' element={<ModificaContrattiPage />}/>
 
       {/* Altre pagine per ogni dettaglio specifico */}
     </Route>

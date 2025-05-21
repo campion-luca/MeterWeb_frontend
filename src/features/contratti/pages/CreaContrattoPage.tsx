@@ -1,9 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { createContract } from '../api/contrattiApi';
-import { getUsersForContract } from '../api/contrattiApi';
+import { createContract, getUsersForContract } from '../api/contrattiApi';
 import { message, Spin, Card, Typography, Alert } from 'antd';
-import DynamicForm, { type DynamicFormField } from '../../../components/Form/DynamicForm';
+import ContractForm, { type ContractFormField } from '../components/ContractForm';
 
 interface ContractPayload {
   user_id: number;
@@ -30,11 +29,10 @@ const CreaContrattoPage = () => {
         message.error("Errore nel caricamento degli utenti");
       }
     };
-
     loadUsers();
   }, []);
 
-  const fields: DynamicFormField[] = [
+  const fields: ContractFormField[] = [
     {
       name: 'user_id',
       label: 'Operatore',
@@ -46,36 +44,41 @@ const CreaContrattoPage = () => {
       name: 'hire_date',
       label: 'Data Assunzione',
       type: 'date',
-      required: true,
+      required: true
     },
     {
       name: 'termination_date',
       label: 'Data Fine',
       type: 'date',
-      required: true,
-    },
+      required: true
+    }
   ];
+
+  const formatDate = (date: Date): string => {
+    return date.toISOString().split('T')[0];
+  };
 
   const handleCreate = async (values: any) => {
     setLoading(true);
     setError(null);
 
-    const today = new Date().toISOString().split('T')[0];
-    const isActive = values.termination_date >= today;
-
     try {
+      const today = formatDate(new Date());
+      const termination = formatDate(new Date(values.termination_date));
+      const isActive = termination >= today;
+
       const payload: ContractPayload = {
         user_id: values.user_id,
-        hire_date: values.hire_date,
-        termination_date: values.termination_date,
+        hire_date: formatDate(new Date(values.hire_date)),
+        termination_date: termination,
         is_active: isActive,
       };
 
       await createContract(payload);
       message.success("Contratto creato con successo");
-      navigate('/contratti');
-    } catch (err) {
-      setError('Errore durante la creazione del contratto.');
+      navigate('/dettagli/operatori/contratti');
+    } catch {
+      setError("Errore durante la creazione del contratto.");
     } finally {
       setLoading(false);
     }
@@ -93,7 +96,7 @@ const CreaContrattoPage = () => {
         {loading ? (
           <Spin size="large" />
         ) : (
-          <DynamicForm
+          <ContractForm
             fields={fields}
             onSubmit={handleCreate}
             onCancel={() => navigate(-1)}

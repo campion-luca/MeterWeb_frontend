@@ -11,8 +11,6 @@ import {
 import { useState } from 'react';
 
 export interface Operator {
-  last_name: ReactI18NextChildren | Iterable<ReactI18NextChildren>;
-  first_name: ReactI18NextChildren | Iterable<ReactI18NextChildren>;
   user_id(user_id: any): unknown;
   user_number: string;
   username: string;

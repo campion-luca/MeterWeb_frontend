@@ -15,11 +15,11 @@ const ContractTable = ({ data, onEdit, onDelete }: ContractTableProps) => {
           title: 'Operatore',
           key: 'user',
           sorter: (a, b) =>
-            `${a.user?.first_name ?? ''} ${a.user?.last_name ?? ''}`.localeCompare(
-              `${b.user?.first_name ?? ''} ${b.user?.last_name ?? ''}`
+            `${a.user?.masterData?.first_name ?? ''} ${a.user?.masterData?.last_name ?? ''}`.localeCompare(
+              `${b.user?.masterData?.first_name ?? ''} ${b.user?.masterData?.last_name ?? ''}`
             ),
           render: (_, record) =>
-            record.user ? `${record.user.first_name} ${record.user.last_name}` : 'N/D',
+            record.user ? `${record.user.masterData?.first_name} ${record.user.masterData?.last_name}` : 'N/D',
         },
         {
           title: 'Data Assunzione',
@@ -66,7 +66,7 @@ const ContractTable = ({ data, onEdit, onDelete }: ContractTableProps) => {
 
   return (
     <Table
-      rowKey="contract_id"
+      rowKey="employment_contract_id"
       columns={columns}
       dataSource={data}
       pagination={{ pageSize: 8 }}
