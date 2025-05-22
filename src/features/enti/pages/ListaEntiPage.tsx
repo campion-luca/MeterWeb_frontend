@@ -78,6 +78,7 @@ const ListaEntiPage = () => {
       render: (_: any, record: Entity) => (
         <>
           <Button onClick={() => openCommesseDrawer(record)} type="link">📄 Commesse</Button>
+          <Button type="link" onClick={() => navigate(`/enti/modifica/${record.contracting_authority_id}`)}>✏️ Modifica</Button>
           <Button danger onClick={() => handleDeleteRequest(record)} type="link">🗑 Elimina</Button>
         </>
       ),

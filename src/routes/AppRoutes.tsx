@@ -41,7 +41,7 @@ const AppRoutes = () => (
       <Route path='/dettagli/operatori/ruoli' element={<RuoliPage />}/>
       <Route path='/dettagli/configurazione-generale/enti' element={<ListaEntiPage />}/>
       <Route path='enti/crea' element={<CreaEntePage />}/>
-      <Route path='enti/modifica' element={<ModificaEntePage />}/>
+      <Route path='enti/modifica/:id' element={<ModificaEntePage />}/>
       {/* Altre pagine per ogni dettaglio specifico */}
     </Route>
   </Routes>
