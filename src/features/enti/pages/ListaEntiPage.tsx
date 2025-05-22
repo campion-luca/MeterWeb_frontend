@@ -1,18 +1,29 @@
 import { useEffect, useState } from 'react';
-import { Table, Button, Spin, Modal, message, Typography, Drawer } from 'antd';
+import {
+  Typography,
+  Divider,
+  Button,
+  Modal,
+  Spin,
+  message,
+  Drawer,
+  Input,
+} from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
 import { getEntities, deleteEntity } from '../api/entitiesApi';
-import CommesseList from '../../commesse/pages/CommesseList';
 import { useNavigate } from 'react-router-dom';
-import type { Entity } from '../../../types/entity.d'; // <-- Da creare se non esiste
+import CommesseList from '../../commesse/pages/CommesseList';
 import ButtonBack from '../../../components/Button/ButtonBack';
+import EntiTable from '../components/EntiTable';
+import type { Entity } from '../../../types/entity.d';
 
 const ListaEntiPage = () => {
   const [entities, setEntities] = useState<Entity[]>([]);
   const [loading, setLoading] = useState(true);
-  const [deleteModalVisible, setDeleteModalVisible] = useState(false);
   const [selectedEntity, setSelectedEntity] = useState<Entity | null>(null);
+  const [deleteModalVisible, setDeleteModalVisible] = useState(false);
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const [search, setSearch] = useState('');
 
   const navigate = useNavigate();
 
@@ -32,11 +43,6 @@ const ListaEntiPage = () => {
     loadEntities();
   }, []);
 
-  const handleDeleteRequest = (entity: Entity) => {
-    setSelectedEntity(entity);
-    setDeleteModalVisible(true);
-  };
-
   const handleDeleteConfirm = async () => {
     if (!selectedEntity) return;
     try {
@@ -45,65 +51,59 @@ const ListaEntiPage = () => {
       setDeleteModalVisible(false);
       setSelectedEntity(null);
       await loadEntities();
-    } catch (err: any) {
-      message.error(`Errore eliminazione: ${err?.message ?? 'Generico'}`);
+    } catch {
+      message.error('Errore eliminazione ente');
     }
   };
 
-  const openCommesseDrawer = (entity: Entity) => {
-    setSelectedEntity(entity);
-    setDrawerVisible(true);
-  };
-
-  const columns = [
-    {
-      title: 'Ente',
-      dataIndex: 'contracting_authority_name',
-      key: 'contracting_authority_name',
-    },
-    {
-      title: 'Email',
-      dataIndex: 'email',
-    },
-    {
-      title: 'Telefono',
-      dataIndex: 'phone',
-    },
-    {
-      title: 'Azienda',
-      dataIndex: 'company_name',
-    },
-    {
-      title: 'Azioni',
-      render: (_: any, record: Entity) => (
-        <>
-          <Button onClick={() => openCommesseDrawer(record)} type="link">📄 Commesse</Button>
-          <Button type="link" onClick={() => navigate(`/enti/modifica/${record.contracting_authority_id}`)}>✏️ Modifica</Button>
-          <Button danger onClick={() => handleDeleteRequest(record)} type="link">🗑 Elimina</Button>
-        </>
-      ),
-    },
-  ];
+  const filteredEntities = entities.filter((ente) => {
+    return (
+      ente.contracting_authority_name.toLowerCase().includes(search.toLowerCase()) ||
+      ente.email?.toLowerCase().includes(search.toLowerCase()) ||
+      ente.company_name?.toLowerCase().includes(search.toLowerCase())
+    );
+  });
 
   return (
     <div style={{ padding: 24 }}>
-    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
-      <ButtonBack danger />
-      <Button type="primary" icon={<PlusOutlined />} onClick={() => navigate('/enti/crea')}>
-        Crea Ente
-      </Button>
-    </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16 }}>
+        <ButtonBack danger />
+        <Button type="primary" icon={<PlusOutlined />} onClick={() => navigate('/enti/crea')}>
+          Crea Ente
+        </Button>
+      </div>
 
-      <Typography.Title level={2}>🏛 Lista Enti</Typography.Title>
+      <div style={{ textAlign: 'center', marginBottom: 24 }}>
+        <Typography.Title level={2} style={{ fontWeight: 800 }}>
+          🏛 Lista Enti
+        </Typography.Title>
+        <Typography.Paragraph type="secondary">
+          Visualizza, modifica ed elimina gli enti, oppure gestisci le relative commesse
+        </Typography.Paragraph>
+        <Divider />
+      </div>
+
+      <Input.Search
+        placeholder="Cerca per nome ente, email o azienda..."
+        allowClear
+        style={{  width: 400, marginBottom: 16  }}
+        onChange={(e) => setSearch(e.target.value)}
+      />
 
       {loading ? (
-        <Spin size="large" />
+        <Spin size="large" style={{ display: 'block', margin: '0 auto' }} />
       ) : (
-        <Table
-          rowKey="contracting_authority_id"
-          dataSource={entities}
-          columns={columns}
-          pagination={{ pageSize: 10 }}
+        <EntiTable
+          data={filteredEntities}
+          onEdit={(ente) => navigate(`/enti/modifica/${ente.contracting_authority_id}`)}
+          onDelete={(ente) => {
+            setSelectedEntity(ente);
+            setDeleteModalVisible(true);
+          }}
+          onViewCommesse={(ente) => {
+            setSelectedEntity(ente);
+            setDrawerVisible(true);
+          }}
         />
       )}
 
@@ -111,7 +111,7 @@ const ListaEntiPage = () => {
         open={deleteModalVisible}
         onOk={handleDeleteConfirm}
         onCancel={() => setDeleteModalVisible(false)}
-        title="Sei sicuro?"
+        title="Conferma eliminazione"
         okButtonProps={{ danger: true }}
         okText="Sì, elimina"
         cancelText="Annulla"
