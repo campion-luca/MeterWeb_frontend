@@ -11,7 +11,7 @@ const ButtonBackHome: React.FC<ButtonBackHomeProps> = ({ text = 'Indietro', dang
   const navigate = useNavigate();
 
   const handleBackHome = () => {
-    navigate('/home'); // Sempre porta in home
+    navigate('/'); // Sempre porta in home
   };
 
   return (

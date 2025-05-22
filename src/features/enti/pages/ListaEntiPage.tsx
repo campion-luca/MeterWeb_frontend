@@ -40,7 +40,7 @@ const ListaEntiPage = () => {
   const handleDeleteConfirm = async () => {
     if (!selectedEntity) return;
     try {
-      await deleteEntity(selectedEntity.id);
+      await deleteEntity(selectedEntity.contracting_authority_id);
       message.success('Ente eliminato con successo');
       setDeleteModalVisible(false);
       setSelectedEntity(null);
@@ -99,7 +99,7 @@ const ListaEntiPage = () => {
         <Spin size="large" />
       ) : (
         <Table
-          rowKey="id"
+          rowKey="contracting_authority_id"
           dataSource={entities}
           columns={columns}
           pagination={{ pageSize: 10 }}
@@ -129,7 +129,7 @@ const ListaEntiPage = () => {
         open={drawerVisible}
       >
         {selectedEntity && (
-          <CommesseList contractingAuthorityId={selectedEntity.id} />
+          <CommesseList contractingAuthorityId={selectedEntity.contracting_authority_id} />
         )}
       </Drawer>
     </div>

@@ -47,7 +47,7 @@ const AppHeader = () => {
       }}
     >
       {/* Logo */}
-      <Typography.Link href="/home">
+      <Typography.Link href="/">
         <img src={logoFimm} alt="Logo FIMM" style={{ height: 40 }} />
       </Typography.Link>
 

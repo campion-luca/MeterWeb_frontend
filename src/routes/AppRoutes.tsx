@@ -15,6 +15,7 @@ import ModificaContrattiPage from '../features/contratti/pages/ModificaContratti
 import RuoliPage from '../features/ruoli/pages/RuoliPage';
 import ListaEntiPage from '../features/enti/pages/ListaEntiPage';
 import CreaEntePage from '../features/enti/pages/CreaEntePage';
+import ModificaEntePage from '../features/enti/pages/ModificaEntePage';
 
 
 const AppRoutes = () => (
@@ -22,7 +23,7 @@ const AppRoutes = () => (
     <Route path="/login" element={<LoginPage />} />
 
     <Route element={<AppLayout />}>
-      <Route path="/home" element={<Home />} />
+      <Route path="/" element={<Home />} />
       <Route path="/dettagli/:title" element={<DettagliCard />} />
       <Route path="/operatori/crea" element={<CreaOperatorePage />} />
       <Route path="/operatori/modifica/:id" element={<ModificaOperatorePage />} />
@@ -40,6 +41,7 @@ const AppRoutes = () => (
       <Route path='/dettagli/operatori/ruoli' element={<RuoliPage />}/>
       <Route path='/dettagli/configurazione-generale/enti' element={<ListaEntiPage />}/>
       <Route path='enti/crea' element={<CreaEntePage />}/>
+      <Route path='enti/modifica' element={<ModificaEntePage />}/>
       {/* Altre pagine per ogni dettaglio specifico */}
     </Route>
   </Routes>

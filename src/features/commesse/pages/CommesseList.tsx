@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { List, Button, Spin, message, Modal } from 'antd';
 import { getCommesseByEnte, deleteCommessa } from '../api/commesseApi';
-import type { Commessa } from '../../../types/commessa.d';
+import type { Commessa, CommessaForm } from '../../../types/commessa.d';
 import CreaCommessaForm from '../components/CreaCommessaFrom';
-import { useNavigate } from 'react-router-dom';
+import dayjs from 'dayjs';
 
 interface Props {
   contractingAuthorityId: number;
@@ -13,10 +13,9 @@ const CommesseList = ({ contractingAuthorityId }: Props) => {
   const [commesse, setCommesse] = useState<Commessa[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedCommessa, setSelectedCommessa] = useState<Commessa | null>(null);
+  const [commessaToEdit, setCommessaToEdit] = useState<CommessaForm | null>(null);
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
-
-  const navigate = useNavigate();
 
   const loadCommesse = async () => {
     try {
@@ -53,19 +52,35 @@ const CommesseList = ({ contractingAuthorityId }: Props) => {
       <Button
         type="primary"
         style={{ marginBottom: 16 }}
-        onClick={() => setShowCreateForm(true)}
+        onClick={() => {
+          setShowCreateForm(true);
+          setCommessaToEdit(null);
+        }}
       >
         ➕ Nuova Commessa
       </Button>
 
-      {showCreateForm ? (
+      {(showCreateForm || commessaToEdit) ? (
         <CreaCommessaForm
           contractingAuthorityId={contractingAuthorityId}
+          initialValues={
+            commessaToEdit
+              ? {
+                  ...commessaToEdit,
+                  start_date: dayjs(commessaToEdit.start_date),
+                  end_date: dayjs(commessaToEdit.end_date),
+                }
+              : undefined
+          }
           onSuccess={() => {
             setShowCreateForm(false);
+            setCommessaToEdit(null);
             loadCommesse();
           }}
-          onCancel={() => setShowCreateForm(false)} // ✅ solo torna alla lista
+          onCancel={() => {
+            setShowCreateForm(false);
+            setCommessaToEdit(null);
+          }}
         />
       ) : (
         <List
@@ -76,7 +91,13 @@ const CommesseList = ({ contractingAuthorityId }: Props) => {
               actions={[
                 <Button
                   type="link"
-                  onClick={() => navigate(`/commesse/modifica/${item.procurement_id}`)}
+                  onClick={() =>
+                    setCommessaToEdit({
+                      ...item,
+                      start_date: dayjs(item.start_date),
+                      end_date: dayjs(item.end_date),
+                    })
+                  }
                 >
                   ✏️ Modifica
                 </Button>,

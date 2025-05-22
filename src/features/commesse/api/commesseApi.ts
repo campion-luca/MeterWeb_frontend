@@ -1,10 +1,9 @@
 import client from '../../../api/client';
 
 export const getCommesseByEnte = async (enteId: number) => {
-  const res = await client.get('/procurements');
-  return res.data.filter((p: any) => p.contracting_authority_id === enteId);
+  const res = await client.get(`/procurements/${enteId}`);
+  return res.data;
 };
-
 export const deleteCommessa = async (id: number) => {
   await client.delete(`/procurements/${id}`);
 };

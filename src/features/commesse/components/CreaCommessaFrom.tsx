@@ -1,11 +1,13 @@
+import type { CommessaForm } from '../../../types/commessa.d';
 import { Typography, message } from 'antd';
-import { creaCommessa } from '../api/commesseApi';
+import { creaCommessa, aggiornaCommessa } from '../api/commesseApi';
 import DynamicForm, { type DynamicFormField } from '../../../components/Form/DynamicForm';
 
 interface Props {
   contractingAuthorityId: number;
   onSuccess: () => void;
   onCancel: () => void;
+  initialValues?: CommessaForm;
 }
 
 const fields: DynamicFormField[] = [
@@ -15,28 +17,48 @@ const fields: DynamicFormField[] = [
   { name: 'end_date', label: 'Data Fine', type: 'date', required: true },
 ];
 
-const CreaCommessaForm = ({ contractingAuthorityId, onSuccess, onCancel }: Props) => {
+const CreaCommessaForm = ({
+  contractingAuthorityId,
+  onSuccess,
+  onCancel,
+  initialValues,
+}: Props) => {
   const handleSubmit = async (values: any) => {
     try {
-      await creaCommessa({
+      const payload = {
         ...values,
-        contracting_authority_id: contractingAuthorityId,
-      });
-      message.success('Commessa creata');
+        start_date: values.start_date.format('YYYY-MM-DD'),
+        end_date: values.end_date.format('YYYY-MM-DD'),
+      };
+
+      if (initialValues?.procurement_id) {
+        await aggiornaCommessa(initialValues.procurement_id, payload);
+        message.success('Commessa aggiornata');
+      } else {
+        await creaCommessa({
+          ...payload,
+          contracting_authority_id: contractingAuthorityId,
+        });
+        message.success('Commessa creata');
+      }
+
       onSuccess();
     } catch {
-      message.error('Errore creazione commessa');
+      message.error('Errore salvataggio commessa');
     }
   };
 
   return (
     <>
-      <Typography.Title level={4}>➕ Nuova Commessa</Typography.Title>
+      <Typography.Title level={4}>
+        {initialValues ? '✏️ Modifica Commessa' : '➕ Nuova Commessa'}
+      </Typography.Title>
       <DynamicForm
         fields={fields}
+        initialValues={initialValues}
         onSubmit={handleSubmit}
         onCancel={onCancel}
-        submitLabel="Crea"
+        submitLabel={initialValues ? 'Salva' : 'Crea'}
       />
     </>
   );
