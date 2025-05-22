@@ -29,5 +29,9 @@ export const menuItems = [
       { id: 'b', title: 'Storico Visite', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori/visite'},
       { id: 'c', title: 'Visite Extra', description: 'Lista di tutti gli operatori', path: '/dettagli/visite'},
   ],
+  "configurazione-generale": [
+    { id: 'a', title: 'Adiende Di Lettura', description: 'Contenuto di dettaglio C1', path: '/dettagli/configurazione-generale/aziende' },
+    { id: 'b', title: 'Enti E Commesse', description: 'Lista di tutti gli Operatori', path: '/dettagli/configurazione-generale/enti' }
+  ]
   };
   
