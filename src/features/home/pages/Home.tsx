@@ -1,6 +1,6 @@
 import { Layout, Empty } from 'antd';
 import { useTranslation } from 'react-i18next';
-import lavoratori from '../../../assets/workes.png';
+import lavoratori from '../../../assets/homeImages/workes.png';
 import work_img from '../../../assets/homeImages/work.png';
 import operator_img from '../../../assets/homeImages/operator.png';
 import load_img from '../../../assets/homeImages/load.png';

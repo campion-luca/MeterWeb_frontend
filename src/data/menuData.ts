@@ -19,10 +19,10 @@ export const menuItems = [
       { id: 'd', title: 'Stato Avanazamento Carichi', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi' },
     ],
     operatori: [
-        { id: 'a', title: 'Ruoli', description: 'Contenuto di dettaglio C1', path: '/dettagli/operatori'},
-        { id: 'b', title: 'Lista Operatori', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori/lista-operatori'},
+        { id: 'a', title: 'Ruoli', description: 'Lista e descrizione dei ruoli', path: '/dettagli/operatori'},
+        { id: 'b', title: 'Lista Operatori', description: 'Lista tutti gli operatori, crea, modifica ed elimina gli operatori', path: '/dettagli/operatori/lista-operatori'},
         { id: 'c', title: 'Operatori Per Commessa', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori'},
-        { id: 'd', title: 'Contratti', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori'}
+        { id: 'd', title: 'Contratti', description: 'Lista di tutti i contratti, crea, modifica ed elimina i contratti', path: '/dettagli/operatori'}
     ],
     visite: [
       { id: 'a', title: 'Visualizza Visite', description: 'Contenuto di dettaglio C1', path: '/dettagli/visite'},

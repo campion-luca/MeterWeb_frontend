@@ -9,20 +9,29 @@ import {
 } from 'antd';
 import { useAuth } from '../providers/AuthProvider';
 import logoFimm from '../assets/logoFimm/logo.svg';
-import { CloseCircleTwoTone, BulbOutlined, BulbFilled } from '@ant-design/icons';
+import {
+  CloseCircleTwoTone,
+  BulbOutlined,
+  BulbFilled,
+} from '@ant-design/icons';
 import avatarDefault from '../assets/avatar.jpg';
 import { useNavigate } from 'react-router-dom';
 import GlobalSearchBar from '../components/SearchBar/GlobalSearchBar';
 import { useTheme } from '../providers/ThemeProvider';
 import { useTranslation } from 'react-i18next';
+import { useTenant } from '../hooks/useTenant';
+import { useEffect, useState } from 'react';
+import { getOperatorProcurements } from '../features/operatori/api/procurementApi';
 
 const { Header } = Layout;
 
 const AppHeader = () => {
-  const { username, logout } = useAuth();
+  const { username, logout, userId } = useAuth();
   const navigate = useNavigate();
   const { mode, toggleTheme } = useTheme();
   const { i18n, t } = useTranslation();
+  const { tenantId, updateTenant } = useTenant();
+  const [tenantOptions, setTenantOptions] = useState<{ value: string; label: string }[]>([]);
 
   const handleLogout = () => {
     logout();
@@ -34,6 +43,30 @@ const AppHeader = () => {
     localStorage.setItem('lang', lang);
   };
 
+  useEffect(() => {
+    if (userId === null) return; // 🔐 Evita il fetch se userId non ancora disponibile
+  
+    const loadTenantOptions = async () => {
+      try {
+        const res = await getOperatorProcurements(userId);
+        const options = res.map((item: any) => ({
+          value: String(item.procurement.procurement_id),
+          label: item.procurement.procurement_name,
+        }));
+        setTenantOptions(options);
+  
+        if (!localStorage.getItem('tenant_id') && options.length > 0) {
+          updateTenant(options[0].value);
+        }
+      } catch (err) {
+        console.error('Errore caricamento procurements:', err);
+      }
+    };
+  
+    loadTenantOptions();
+  }, [userId]);
+  
+  
   return (
     <Header
       style={{
@@ -51,14 +84,25 @@ const AppHeader = () => {
         <img src={logoFimm} alt="Logo FIMM" style={{ height: 40 }} />
       </Typography.Link>
 
-      {/* SearchBar centrata */}
+      {/* Tenant selector */}
+      <div style={{ marginLeft: 32 }}>
+        <Select
+          placeholder="Seleziona commessa"
+          value={tenantId ?? undefined}
+          onChange={updateTenant}
+          options={tenantOptions}
+          style={{ width: 200 }}
+          size="small"
+        />
+      </div>
+
+      {/* Search centrata */}
       <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
         <GlobalSearchBar />
       </div>
 
-      {/* Lingua + Tema + User Info */}
+      {/* Lingua + Tema + Utente */}
       <Space size="middle">
-        {/* 🔤 Language Switcher */}
         <Select
           value={i18n.language}
           onChange={handleLanguageChange}
@@ -66,13 +110,12 @@ const AppHeader = () => {
             { value: 'it', label: '🇮🇹 Italiano' },
             { value: 'en', label: '🇬🇧 English' },
             { value: 'es', label: '🇪🇸 Español' },
-            { value: 'pt', label: '🇵🇹 Português'},
+            { value: 'pt', label: '🇵🇹 Português' },
           ]}
           style={{ width: 120 }}
           size="small"
         />
 
-        {/* 💡 Tema scuro/chiaro */}
         <Tooltip title={`Tema ${mode === 'dark' ? 'chiaro' : 'scuro'}`}>
           <Button
             type="text"
@@ -86,7 +129,12 @@ const AppHeader = () => {
         <Tooltip title={t('logout') || 'Esci'}>
           <Button
             type="text"
-            icon={<CloseCircleTwoTone twoToneColor="#ff4d4f" style={{ fontSize: 20 }} />}
+            icon={
+              <CloseCircleTwoTone
+                twoToneColor="#ff4d4f"
+                style={{ fontSize: 20 }}
+              />
+            }
             onClick={handleLogout}
           />
         </Tooltip>

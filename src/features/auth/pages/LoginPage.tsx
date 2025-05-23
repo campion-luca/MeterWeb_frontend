@@ -14,7 +14,7 @@ const LoginPage = () => {
       setLoading(true);
       await login(values.username, values.password); 
       message.success(`Benvenuto ${values.username}`);
-      navigate('/home');
+      navigate('/');
     } catch (error) {
       console.error('Errore di login:', error);
       message.error('Login fallito');
