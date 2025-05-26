@@ -1,4 +1,3 @@
-// src/features/autoletture/components/TelelettureTable.tsx
 import { Table } from 'antd';
 
 interface Autolettura {
@@ -13,27 +12,31 @@ interface Props {
   data: Autolettura[];
 }
 
-const AutolettureTable = ({ data }: Props) => {
+const TelelettureTable = ({ data }: Props) => {
   const columns = [
     {
       title: 'Matricola',
       dataIndex: 'matricola',
       key: 'matricola',
+      sorter: (a: Autolettura, b: Autolettura) => a.matricola.localeCompare(b.matricola),
     },
     {
       title: 'Lettura',
       dataIndex: 'lettura',
       key: 'lettura',
+      sorter: (a: Autolettura, b: Autolettura) => parseFloat(a.lettura) - parseFloat(b.lettura),
     },
     {
       title: 'Costruttore',
       dataIndex: 'costruttore',
       key: 'costruttore',
+      sorter: (a: Autolettura, b: Autolettura) => a.costruttore.localeCompare(b.costruttore),
     },
     {
       title: 'Data Visita',
       dataIndex: 'datavisita',
       key: 'datavisita',
+      sorter: (a: Autolettura, b: Autolettura) => a.datavisita.localeCompare(b.datavisita),
     },
   ];
 
@@ -47,4 +50,4 @@ const AutolettureTable = ({ data }: Props) => {
   );
 };
 
-export default AutolettureTable;
+export default TelelettureTable;
