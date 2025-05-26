@@ -3,10 +3,11 @@ import { Typography, Spin, Divider, Button, message, Input } from 'antd';
 import { getAutoletture } from '../api/telelettureApi';
 import TelelettureTable from '../components/TelelettureTable';
 import ButtonBack from '../../../../components/Button/ButtonBack';
+import type { Telelettura } from '../../../../types/telelettura';
 
 const TeleletturePage = () => {
-  const [data, setData] = useState([]);
-  const [filteredData, setFilteredData] = useState([]);
+  const [data, setData] = useState<Telelettura[]>([]);
+  const [filteredData, setFilteredData] = useState<Telelettura[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [grouped, setGrouped] = useState(false);
@@ -33,7 +34,7 @@ const TeleletturePage = () => {
             acc[key] = { ...curr };
           }
           return acc;
-        }, {} as Record<string, any>)
+        }, {} as Record<string, Telelettura>)
       );
       setFilteredData(groupedData);
     } else {

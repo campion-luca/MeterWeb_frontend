@@ -1,15 +1,8 @@
 import { Table } from 'antd';
-
-interface Autolettura {
-  id: number;
-  matricola: string;
-  lettura: string;
-  costruttore: string;
-  datavisita: string;
-}
+import type { Telelettura } from '../../../../types/telelettura'; // usa il tipo corretto
 
 interface Props {
-  data: Autolettura[];
+  data: Telelettura[];
 }
 
 const TelelettureTable = ({ data }: Props) => {
@@ -18,25 +11,25 @@ const TelelettureTable = ({ data }: Props) => {
       title: 'Matricola',
       dataIndex: 'matricola',
       key: 'matricola',
-      sorter: (a: Autolettura, b: Autolettura) => a.matricola.localeCompare(b.matricola),
+      sorter: (a: Telelettura, b: Telelettura) => a.matricola.localeCompare(b.matricola),
     },
     {
       title: 'Lettura',
       dataIndex: 'lettura',
       key: 'lettura',
-      sorter: (a: Autolettura, b: Autolettura) => parseFloat(a.lettura) - parseFloat(b.lettura),
+      sorter: (a: Telelettura, b: Telelettura) => a.lettura - b.lettura,
     },
     {
       title: 'Costruttore',
       dataIndex: 'costruttore',
       key: 'costruttore',
-      sorter: (a: Autolettura, b: Autolettura) => a.costruttore.localeCompare(b.costruttore),
+      sorter: (a: Telelettura, b: Telelettura) => a.costruttore.localeCompare(b.costruttore),
     },
     {
       title: 'Data Visita',
       dataIndex: 'datavisita',
       key: 'datavisita',
-      sorter: (a: Autolettura, b: Autolettura) => a.datavisita.localeCompare(b.datavisita),
+      sorter: (a: Telelettura, b: Telelettura) => a.datavisita.localeCompare(b.datavisita),
     },
   ];
 
