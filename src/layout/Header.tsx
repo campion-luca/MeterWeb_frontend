@@ -9,8 +9,8 @@ import {
 } from 'antd';
 import { useAuth } from '../providers/AuthProvider';
 import logoFimm from '../assets/logoFimm/logo.svg';
+import Logout from '../assets/images.jpg'
 import {
-  CloseCircleTwoTone,
   BulbOutlined,
   BulbFilled,
 } from '@ant-design/icons';
@@ -130,10 +130,16 @@ const AppHeader = () => {
           <Button
             type="text"
             icon={
-              <CloseCircleTwoTone
-                twoToneColor="#ff4d4f"
-                style={{ fontSize: 20 }}
-              />
+          <img
+            src={Logout}
+            alt="logout"
+            style={{
+              width: 30,
+              height: 30,
+              verticalAlign: 'middle',
+            }}
+          />
+
             }
             onClick={handleLogout}
           />
