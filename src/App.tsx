@@ -1,17 +1,16 @@
-import AppRoutes from './routes/AppRoutes'
-import  AuthProvider  from './providers/AuthProvider'
-import './App.css'
+import AppRoutes from './routes/AppRoutes';
+import AuthProvider from './providers/AuthProvider';
+import './App.css';
+import { App as AntdApp } from 'antd'; 
 
 function App() {
-
-
   return (
-    <>
-    <AuthProvider>
+    <AntdApp>
+      <AuthProvider>
         <AppRoutes />
-    </AuthProvider>
-    </>
-  )
+      </AuthProvider>
+    </AntdApp>
+  );
 }
 
-export default App
+export default App;

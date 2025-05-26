@@ -7,7 +7,6 @@ import {
   Card,
   Row,
   Col,
-  message,
   Input,
 } from 'antd';
 import { getOperators } from '../../operatori/api/operatorsApi';
@@ -27,6 +26,8 @@ const AssociazionePage = () => {
   const [selectedOperatorKeys, setSelectedOperatorKeys] = useState<number[]>([]);
   const [selectedCommessaKeys, setSelectedCommessaKeys] = useState<number[]>([]);
   const [loading, setLoading] = useState(false);
+  const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
+  const [feedbackType, setFeedbackType] = useState<'success' | 'error' | 'warning' | null>(null);
 
   const loadData = async () => {
     try {
@@ -37,7 +38,8 @@ const AssociazionePage = () => {
       setFilteredOperators(ops);
       setFilteredCommesse(comms);
     } catch {
-      message.error('Errore durante il caricamento dei dati');
+      setFeedbackMessage('Errore durante il caricamento dei dati');
+      setFeedbackType('error');
     } finally {
       setLoading(false);
     }
@@ -45,7 +47,9 @@ const AssociazionePage = () => {
 
   const handleAssocia = async () => {
     if (!selectedOperatorKeys.length || !selectedCommessaKeys.length) {
-      return message.warning('Seleziona almeno un operatore e una commessa');
+      setFeedbackMessage('⚠️ Seleziona almeno un operatore e una commessa');
+      setFeedbackType('warning');
+      return;
     }
 
     try {
@@ -56,14 +60,19 @@ const AssociazionePage = () => {
           )
         )
       );
-      message.success({
-        content: '✅ Associazione avvenuta con successo',
-        duration: 3,
-      });
+
+      setFeedbackMessage('✅ Associazione eseguita con successo');
+      setFeedbackType('success');
       setSelectedOperatorKeys([]);
       setSelectedCommessaKeys([]);
-    } catch {
-      message.error('Errore durante l\'associazione');
+    } catch (err: any) {
+      if (err?.response?.status === 409) {
+        setFeedbackMessage('⚠️ L’operatore è già associato a questa commessa');
+        setFeedbackType('warning');
+      } else {
+        setFeedbackMessage('❌ Errore durante l’associazione');
+        setFeedbackType('error');
+      }
     }
   };
 
@@ -141,9 +150,10 @@ const AssociazionePage = () => {
 
   return (
     <div style={{ padding: 24 }}>
-              <div style={{ alignSelf: 'flex-start', marginBottom: 16 }}>
-        <ButtonBack danger/>
+      <div style={{ alignSelf: 'flex-start', marginBottom: 16 }}>
+        <ButtonBack danger />
       </div>
+
       <Typography.Title level={2} style={{ textAlign: 'center', fontSize: '2rem' }}>
         🔗 Associa Operatori a Commesse
       </Typography.Title>
@@ -157,26 +167,24 @@ const AssociazionePage = () => {
         <>
           <Row gutter={24}>
             <Col span={12}>
-            <Card
-  title={
-    <Row justify="space-between" align="middle">
-      <Col>👥 Operatori</Col>
-      <Col>
-        <Input.Search
-          placeholder="Cerca..."
-          allowClear
-          size="small"
-          value={operatorSearch}
-          onChange={(e) => setOperatorSearch(e.target.value)}
-          style={{ width: 180 }}
-        />
-      </Col>
-    </Row>
-  }
-  variant="outlined"
->
-
-              
+              <Card
+                title={
+                  <Row justify="space-between" align="middle">
+                    <Col>👥 Operatori</Col>
+                    <Col>
+                      <Input.Search
+                        placeholder="Cerca..."
+                        allowClear
+                        size="small"
+                        value={operatorSearch}
+                        onChange={(e) => setOperatorSearch(e.target.value)}
+                        style={{ width: 180 }}
+                      />
+                    </Col>
+                  </Row>
+                }
+                variant="outlined"
+              >
                 <Table
                   rowKey={(r) => r.masterData?.user_id ?? ''}
                   rowSelection={{
@@ -191,26 +199,24 @@ const AssociazionePage = () => {
             </Col>
 
             <Col span={12}>
-            <Card
-  title={
-    <Row justify="space-between" align="middle">
-      <Col>📄 Commesse</Col>
-      <Col>
-        <Input.Search
-          placeholder="Cerca..."
-          allowClear
-          size="small"
-          value={commessaSearch}
-          onChange={(e) => setCommessaSearch(e.target.value)}
-          style={{ width: 180 }}
-        />
-      </Col>
-    </Row>
-  }
-  variant="outlined"
->
-
-              
+              <Card
+                title={
+                  <Row justify="space-between" align="middle">
+                    <Col>📄 Commesse</Col>
+                    <Col>
+                      <Input.Search
+                        placeholder="Cerca..."
+                        allowClear
+                        size="small"
+                        value={commessaSearch}
+                        onChange={(e) => setCommessaSearch(e.target.value)}
+                        style={{ width: 180 }}
+                      />
+                    </Col>
+                  </Row>
+                }
+                variant="outlined"
+              >
                 <Table
                   rowKey="procurement_id"
                   rowSelection={{
@@ -233,6 +239,24 @@ const AssociazionePage = () => {
             >
               ➕ Associa Selezionati
             </Button>
+
+            {/* ✅ Messaggio feedback */}
+            {feedbackMessage && (
+              <div
+                style={{
+                  marginTop: 12,
+                  color:
+                    feedbackType === 'success'
+                      ? 'green'
+                      : feedbackType === 'error'
+                      ? 'red'
+                      : 'orange',
+                  fontWeight: 500,
+                }}
+              >
+                {feedbackMessage}
+              </div>
+            )}
           </div>
         </>
       )}
