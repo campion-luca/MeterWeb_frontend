@@ -17,3 +17,8 @@ export const aggiornaCommessa = async (id: number, payload: any) => {
   const res = await client.put(`/procurements/${id}`, payload);
   return res.data;
 };
+
+export const getProcurements = async () => {
+  const res = await client.get('/procurements');
+  return res.data;
+};

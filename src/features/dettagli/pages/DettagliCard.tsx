@@ -18,6 +18,7 @@ const contenutiPerTitle: Record<string, Array<{ id: string; title: string; descr
     { id: 'a', title: 'Visualizza', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
     { id: 'b', title: 'Storico', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
     { id: 'c', title: 'Extra', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
+    { id: 'c', title: 'Teleletture', description: 'Contenuto di dettaglio B2', path: '/dettagli/visite/teleletture' },
   ],
   utenze:[
     { id: 'a', title: 'Dettaglio', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
@@ -26,7 +27,7 @@ const contenutiPerTitle: Record<string, Array<{ id: string; title: string; descr
   operatori: [
     { id: 'a', title: 'Ruoli', description: 'Lista e descrizione dei ruoli', path: '/dettagli/operatori/ruoli' },
     { id: 'b', title: 'Lista Operatori', description: 'Lista tutti gli operatori, crea, modifica ed elimina gli operatori', path: '/dettagli/operatori/lista-operatori' },
-    { id: 'c', title: 'Operatori Per Commessa', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori'},
+    { id: 'c', title: 'Operatori Per Commessa', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori/associazione'},
     { id: 'd', title: 'Contratti', description: 'Lista di tutti i contratti, crea, modifica ed elimina i contratti', path: '/dettagli/operatori/contratti'}
   ],
   "configurazione-generale": [
