@@ -7,6 +7,7 @@ const contenutiPerTitle: Record<string, Array<{ id: string; title: string; descr
     { id: 'a', title: 'Importazione Dati', description: 'Contenuto di dettaglio A1', path: '/dettagli/lavorazioni/a' },
     { id: 'b', title: 'Stato Avanzamento', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a2' },
     { id: 'c', title: 'Esportazione Dati', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a3' },
+    { id: 'd', title: 'Storico Lavorazioni', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a4' },
   ],
   carichi: [
     { id: 'a', title: 'Creazione Carichi', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
@@ -16,7 +17,7 @@ const contenutiPerTitle: Record<string, Array<{ id: string; title: string; descr
   ],
   visite:[
     { id: 'a', title: 'Visualizza', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
-    { id: 'b', title: 'Storico', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
+    { id: 'b', title: 'Storico Visite', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
     { id: 'c', title: 'Extra', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
     { id: 'c', title: 'Teleletture', description: 'Contenuto di dettaglio B2', path: '/dettagli/visite/teleletture' },
   ],

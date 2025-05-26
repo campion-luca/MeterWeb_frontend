@@ -17,7 +17,7 @@ import ListaEntiPage from '../features/enti/pages/ListaEntiPage';
 import CreaEntePage from '../features/enti/pages/CreaEntePage';
 import ModificaEntePage from '../features/enti/pages/ModificaEntePage';
 import Associazione from '../features/operatoriCommesse/pages/Associazione'
-import TeleletturePage from '../features/visite/autoletture/pages/TeleletturePage'
+import TeleletturePage from '../features/visite/teleletture/pages/TeleletturePage'
 
 
 const AppRoutes = () => (
