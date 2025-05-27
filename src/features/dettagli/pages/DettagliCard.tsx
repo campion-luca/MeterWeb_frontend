@@ -5,7 +5,7 @@ import PageHeaderDettaglio from '../components/PageHeaderDettaglio';
 const contenutiPerTitle: Record<string, Array<{ id: string; title: string; description: string; path: string }>> = {
   lavorazioni: [
     { id: 'a', title: 'Importazione Dati', description: 'Contenuto di dettaglio A1', path: '/dettagli/lavorazioni/a' },
-    { id: 'b', title: 'Stato Avanzamento', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a2' },
+    { id: 'b', title: 'Stato Avanzamento', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/lista' },
     { id: 'c', title: 'Esportazione Dati', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a3' },
     { id: 'd', title: 'Storico Lavorazioni', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a4' },
   ],
