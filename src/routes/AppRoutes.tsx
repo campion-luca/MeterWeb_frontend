@@ -31,7 +31,7 @@ const AppRoutes = () => (
       <Route path="/operatori/crea" element={<CreaOperatorePage />} />
       <Route path="/operatori/modifica/:id" element={<ModificaOperatorePage />} />
 
-      {/* 🔥 Pagine dedicate per ogni dettaglio specifico */}
+      {/* Pagine dedicate per ogni dettaglio specifico */}
       <Route path="/dettagli/operatori/lista-operatori" element={<ListaOperatori />} />
       <Route path='/dettagli/configurazione-generale/aziende' element={<CompanyPage />}/>
       <Route path='/configurazione-generale/crea' element={<CreaAziendaPage />}/>
