@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { createContract, getUsersForContract } from '../api/contrattiApi';
 import { message, Spin, Card, Typography, Alert } from 'antd';
 import ContractForm, { type ContractFormField } from '../components/ContractForm';
+import dayjs from 'dayjs';
 
 interface ContractPayload {
   user_id: number;
@@ -55,7 +56,7 @@ const CreaContrattoPage = () => {
   ];
 
   const formatDate = (date: Date): string => {
-    return date.toISOString().split('T')[0];
+    return dayjs(date).format('YYYY-MM-DD'); // senza UTC
   };
 
   const handleCreate = async (values: any) => {

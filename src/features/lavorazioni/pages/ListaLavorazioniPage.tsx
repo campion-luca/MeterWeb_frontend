@@ -4,15 +4,19 @@ import { getLavorazioni } from '../api/lavorazioniApi';
 import LavorazioniTable from '../components/LavorazioniTable';
 import ButtonBack from '../../../components/Button/ButtonBack';
 import type { Lavorazione } from '../../../types/lavorazione';
+import { useAuth } from '../../../providers/AuthProvider';
 
 const ListaLavorazioniPage = () => {
+  const { token } = useAuth();
   const [lavorazioni, setLavorazioni] = useState<Lavorazione[]>([]);
   const [loading, setLoading] = useState(true);
 
   const loadLavorazioni = async () => {
     try {
+      if (!token) return;
+
       setLoading(true);
-      const data = await getLavorazioni();
+      const data = await getLavorazioni(token);
       const attive = data.filter((lav: Lavorazione) => lav.is_active); // filtro attive
       setLavorazioni(attive);
     } catch (err) {
@@ -21,11 +25,10 @@ const ListaLavorazioniPage = () => {
       setLoading(false);
     }
   };
-  
 
   useEffect(() => {
     loadLavorazioni();
-  }, []);
+  }, [token]); // attenzione: così si aggiorna anche se cambia token
 
   return (
     <div style={{ padding: 24 }}>
