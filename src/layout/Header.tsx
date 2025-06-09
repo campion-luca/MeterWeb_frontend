@@ -19,20 +19,21 @@ import { useNavigate } from 'react-router-dom';
 import GlobalSearchBar from '../components/SearchBar/GlobalSearchBar';
 import { useTheme } from '../providers/ThemeProvider';
 import { useTranslation } from 'react-i18next';
-import { useTenant } from '../hooks/useTenant';
 import { useEffect, useState } from 'react';
-import { getOperatorProcurements } from '../features/operatori/api/procurementApi';
-import { setSelectedProcurement } from '../features/operatori/api/procurementApi';
+import {
+  getOperatorProcurements,
+  setSelectedProcurement,
+} from '../features/operatori/api/procurementApi';
 
 const { Header } = Layout;
 
 const AppHeader = () => {
-  const { username, logout, token } = useAuth(); // uso Token
+  const { username, logout, token } = useAuth();
   const navigate = useNavigate();
   const { mode, toggleTheme } = useTheme();
   const { i18n, t } = useTranslation();
-  const { tenantId, updateTenant } = useTenant();
   const [tenantOptions, setTenantOptions] = useState<{ value: string; label: string }[]>([]);
+  const [selected, setSelected] = useState<string | undefined>(sessionStorage.getItem('tenant_id') ?? undefined);
 
   const handleLogout = () => {
     logout();
@@ -44,20 +45,35 @@ const AppHeader = () => {
     localStorage.setItem('lang', lang);
   };
 
+  const handleSelectChange = async (value: string) => {
+    try {
+      await setSelectedProcurement(Number(value), token!);
+      sessionStorage.setItem('tenant_id', value);
+      setSelected(value);
+      // Puoi eventualmente ricaricare i dati
+    } catch (err) {
+      console.error('Errore cambio commessa:', err);
+    }
+  };
+
   useEffect(() => {
     if (!token) return;
 
     const loadTenantOptions = async () => {
       try {
-        const res = await getOperatorProcurements(token); // passo token
+        const res = await getOperatorProcurements(token);
         const options = res.map((item: any) => ({
           value: String(item.procurement.procurement_id),
           label: item.procurement.procurement_name,
         }));
         setTenantOptions(options);
 
-        if (!sessionStorage.getItem('tenant_id') && options.length > 0) {
-          updateTenant(options[0].value);
+        const savedTenant = sessionStorage.getItem('tenant_id');
+        if (!savedTenant && options.length > 0) {
+          const defaultId = options[0].value;
+          await setSelectedProcurement(Number(defaultId), token);
+          sessionStorage.setItem('tenant_id', defaultId);
+          setSelected(defaultId);
         }
       } catch (err) {
         console.error('Errore caricamento procurements:', err);
@@ -79,34 +95,29 @@ const AppHeader = () => {
         zIndex: 1000,
       }}
     >
+      {/* Logo */}
       <Typography.Link href="/">
         <img src={logoFimm} alt="Logo FIMM" style={{ height: 40 }} />
       </Typography.Link>
 
+      {/* Tenant selector */}
       <div style={{ marginLeft: 32 }}>
-      <Select
-  placeholder="Seleziona commessa"
-  value={tenantId ?? undefined}
-  onChange={async (value) => {
-    try {
-      if (!token) return;
-      await setSelectedProcurement(Number(value), token); // 🔄 API chiamata
-      updateTenant(value); // 🔁 Salva su sessionStorage e aggiorna stato
-    } catch (err) {
-      console.error('Errore durante setSelectedProcurement:', err);
-    }
-  }}
-  options={tenantOptions}
-  style={{ width: 200 }}
-  size="small"
-/>
-
+        <Select
+          placeholder="Seleziona commessa"
+          value={selected}
+          onChange={handleSelectChange}
+          options={tenantOptions}
+          style={{ width: 200 }}
+          size="small"
+        />
       </div>
 
+      {/* Search bar */}
       <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
         <GlobalSearchBar />
       </div>
 
+      {/* Right controls */}
       <Space size="middle">
         <Select
           value={i18n.language}
@@ -131,6 +142,7 @@ const AppHeader = () => {
 
         <Typography.Text strong>{username || 'Utente'}</Typography.Text>
         <Avatar src={avatarDefault} />
+
         <Tooltip title={t('logout') || 'Esci'}>
           <Button
             type="text"
@@ -138,11 +150,7 @@ const AppHeader = () => {
               <img
                 src={Logout}
                 alt="logout"
-                style={{
-                  width: 30,
-                  height: 30,
-                  verticalAlign: 'middle',
-                }}
+                style={{ width: 30, height: 30, verticalAlign: 'middle' }}
               />
             }
             onClick={handleLogout}
