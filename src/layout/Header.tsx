@@ -9,7 +9,7 @@ import {
 } from 'antd';
 import { useAuth } from '../providers/AuthProvider';
 import logoFimm from '../assets/logoFimm/logo.svg';
-import Logout from '../assets/images.jpg'
+import Logout from '../assets/images.jpg';
 import {
   BulbOutlined,
   BulbFilled,
@@ -22,11 +22,12 @@ import { useTranslation } from 'react-i18next';
 import { useTenant } from '../hooks/useTenant';
 import { useEffect, useState } from 'react';
 import { getOperatorProcurements } from '../features/operatori/api/procurementApi';
+import { setSelectedProcurement } from '../features/operatori/api/procurementApi';
 
 const { Header } = Layout;
 
 const AppHeader = () => {
-  const { username, logout, userId } = useAuth();
+  const { username, logout, token } = useAuth(); // uso Token
   const navigate = useNavigate();
   const { mode, toggleTheme } = useTheme();
   const { i18n, t } = useTranslation();
@@ -44,29 +45,28 @@ const AppHeader = () => {
   };
 
   useEffect(() => {
-    if (userId === null) return; // 🔐 Evita il fetch se userId non ancora disponibile
-  
+    if (!token) return;
+
     const loadTenantOptions = async () => {
       try {
-        const res = await getOperatorProcurements(userId);
+        const res = await getOperatorProcurements(token); // passo token
         const options = res.map((item: any) => ({
           value: String(item.procurement.procurement_id),
           label: item.procurement.procurement_name,
         }));
         setTenantOptions(options);
-  
-        if (!localStorage.getItem('tenant_id') && options.length > 0) {
+
+        if (!sessionStorage.getItem('tenant_id') && options.length > 0) {
           updateTenant(options[0].value);
         }
       } catch (err) {
         console.error('Errore caricamento procurements:', err);
       }
     };
-  
+
     loadTenantOptions();
-  }, [userId]);
-  
-  
+  }, [token]);
+
   return (
     <Header
       style={{
@@ -79,29 +79,34 @@ const AppHeader = () => {
         zIndex: 1000,
       }}
     >
-      {/* Logo */}
       <Typography.Link href="/">
         <img src={logoFimm} alt="Logo FIMM" style={{ height: 40 }} />
       </Typography.Link>
 
-      {/* Tenant selector */}
       <div style={{ marginLeft: 32 }}>
-        <Select
-          placeholder="Seleziona commessa"
-          value={tenantId ?? undefined}
-          onChange={updateTenant}
-          options={tenantOptions}
-          style={{ width: 200 }}
-          size="small"
-        />
+      <Select
+  placeholder="Seleziona commessa"
+  value={tenantId ?? undefined}
+  onChange={async (value) => {
+    try {
+      if (!token) return;
+      await setSelectedProcurement(Number(value), token); // 🔄 API chiamata
+      updateTenant(value); // 🔁 Salva su sessionStorage e aggiorna stato
+    } catch (err) {
+      console.error('Errore durante setSelectedProcurement:', err);
+    }
+  }}
+  options={tenantOptions}
+  style={{ width: 200 }}
+  size="small"
+/>
+
       </div>
 
-      {/* Search centrata */}
       <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
         <GlobalSearchBar />
       </div>
 
-      {/* Lingua + Tema + Utente */}
       <Space size="middle">
         <Select
           value={i18n.language}
@@ -130,16 +135,15 @@ const AppHeader = () => {
           <Button
             type="text"
             icon={
-          <img
-            src={Logout}
-            alt="logout"
-            style={{
-              width: 30,
-              height: 30,
-              verticalAlign: 'middle',
-            }}
-          />
-
+              <img
+                src={Logout}
+                alt="logout"
+                style={{
+                  width: 30,
+                  height: 30,
+                  verticalAlign: 'middle',
+                }}
+              />
             }
             onClick={handleLogout}
           />
