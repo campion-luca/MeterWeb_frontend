@@ -1,36 +1,202 @@
 {
-    "home": {
-      "empty": "Nessun risultato trovato",
-      "menu": [
-        {
-          "title": "Lavorazioni",
-          "description": "Gestione contatori acqua"
-        },
-        {
-          "title": "Carichi",
-          "description": "Gestione carichi"
-        },
-        {
-          "title": "Operatori",
-          "description": "Gestione letturisti"
-        },
-        {
-          "title": "Visite",
-          "description": "Gestione letturisti"
-        },
-        {
-          "title": "Archiviazione",
-          "description": "Gestione documenti"
-        },
-        {
-          "title": "Utenze",
-          "description": "Gestione utenti e accessi"
-        },
-        {
-          "title": "Configurazione Generale",
-          "description": "Gestione aziende, enti e commesse"
-        }
-      ]
-    }
+  "home": {
+    "empty": "Nessun risultato trovato",
+    "menu": [
+      {
+        "title": "Lavorazioni",
+        "description": "Gestione contatori acqua",
+        "id": "1",
+        "label": "Lavorazioni"
+      },
+      {
+        "title": "Carichi",
+        "description": "Gestione carichi",
+        "id": "2",
+        "label": "Carichi"
+      },
+      {
+        "title": "Operatori",
+        "description": "Gestione letturisti",
+        "id": "3",
+        "label": "Operatori"
+      },
+      {
+        "title": "Visite",
+        "description": "Gestione letturisti",
+        "id": "4",
+        "label": "Visite"
+      },
+      {
+        "title": "Archiviazione",
+        "description": "Gestione documenti",
+        "id": "5",
+        "label": "Archiviazione"
+      },
+      {
+        "title": "Utenze",
+        "description": "Gestione utenti e accessi",
+        "id": "6",
+        "label": "Utenze"
+      },
+      {
+        "title": "Configurazione Generale",
+        "description": "Gestione aziende, enti e commesse",
+        "id": "7",
+        "lable": "Configurazione Generale"
+      }
+    ]
+  },
+
+  "lavorazioni": {
+    "empty": "Nessun risultato trovato",
+    "menu": [
+      {
+        "title": "Importazione Dati",
+        "description": "Gestione contatori acqua",
+        "id": "a",
+        "path": "/dettagli/lavorazioni/a"
+      },
+      {
+        "title": "Stato Avanzamento",
+        "description": "Gestione contatori acqua",
+        "id": "b",
+        "path": "/dettagli/lavorazioni/a2"
+      },
+      {
+        "title": "Esportazione Dati",
+        "description": "Gestione contatori acqua",
+        "id": "c",
+        "path": "/dettagli/lavorazioni/a3"
+      }
+    ]
+  },
+
+  "carichi": {
+    "empty": "Nessun risultato trovato",
+    "menu": [
+      {
+        "title": "Creazione Carichi",
+        "description": "Contenuto di dettaglio B1",
+        "id": "a",
+        "path": "/dettagli/carichi/b1"
+      },
+      {
+        "title": "Assegnazione Carichi",
+        "description": "Contenuto di dettaglio B2",
+        "id": "b",
+        "path": "/dettagli/carichi/b2"
+      },
+      {
+        "title": "Modifica Carichi",
+        "description": "Contenuto di dettaglio B2",
+        "id": "c",
+        "path": "/dettagli/carichi/b2"
+      },
+      {
+        "title": "Stato Avanzamento",
+        "description": "Contenuto di dettaglio B2",
+        "id": "d",
+        "path": "/dettagli/carichi/b2"
+      }
+    ]
+  },
+
+  "operatori": {
+    "empty": "Nessun risultato trovato",
+    "menu": [
+      {
+        "title": "Ruoli",
+        "description": "Contenuto di dettaglio C1",
+        "id": "a",
+        "path": "/dettagli/operatori/ruoli"
+      },
+      {
+        "title": "Lista Operatori",
+        "description": "Lista di tutti gli Operatori",
+        "id": "b",
+        "path": "/dettagli/operatori/lista-operatori"
+      },
+      {
+        "title": "Operatori per Commessa",
+        "description": "Lista di tutti gli Operatori",
+        "id": "c",
+        "path": "/dettagli/operatori"
+      },
+      {
+        "title": "Contratti",
+        "description": "Lista di tutti gli Operatori",
+        "id": "d",
+        "path": "/dettagli/operatori/contratti"
+      }
+    ]
+  },
+
+  "visite": {
+    "empty": "Nessun risultato trovato",
+    "menu": [
+      {
+        "title": "Visualizza",
+        "description": "Contenuto di dettaglio B1",
+        "id": "a",
+        "path": "/dettagli/carichi/b1"
+      },
+      {
+        "title": "Storico",
+        "description": "Contenuto di dettaglio B2",
+        "id": "b",
+        "path": "/dettagli/carichi/b2"
+      },
+      {
+        "title": "Extra",
+        "description": "Contenuto di dettaglio B2",
+        "id": "c",
+        "path": "/dettagli/carichi/b2"
+      }
+    ]
+  },
+
+  "utenze": {
+    "empty": "Nessun risultato trovato",
+    "menu": [
+      {
+        "title": "Dettaglio",
+        "description": "Contenuto di dettaglio B1",
+        "id": "a",
+        "path": "/dettagli/carichi/b1"
+      },
+      {
+        "title": "Appuntamenti",
+        "description": "Contenuto di dettaglio B2",
+        "id": "b",
+        "path":"/dettagli/carichi/b2"
+      }
+    ]
+  },
+
+  "configurazione-generale": {
+    "empty": "Nessun risultato trovato",
+    "menu": [
+      {
+        "title": "Aziende Di Lettura",
+        "description": "Contenuto di dettaglio C1",
+        "id": "a",
+        "path": "/dettagli/configurazione-generale/aziende"
+      },
+      {
+        "title": "Enti E Commesse",
+        "description": "Lista di tutti gli Operatori",
+        "id": "b",
+        "path": "dettagli/configurazione-generale/enti"
+      }
+    ]
+  },
+
+  "bottoni": {
+    "empty": "annulla",
+    "menu": [
+      {
+        "title": "Torna indietro"
+      }
+    ]
   }
-  
+}

@@ -1,36 +1,200 @@
 {
-    "home": {
-      "empty": "Nenhum resultado encontrado",
-      "menu": [
-        {
-          "title": "Trabalhos",
-          "description": "Gestão de contadores de água"
-        },
-        {
-          "title": "Cargas",
-          "description": "Gestão de cargas"
-        },
-        {
-          "title": "Operadores",
-          "description": "Gestão de leitores"
-        },
-        {
-          "title": "Visitas",
-          "description": "Gestão de leitores"
-        },
-        {
-          "title": "Arquivamento",
-          "description": "Gestão de documentos"
-        },
-        {
-          "title": "Usuários",
-          "description": "Gestão de usuários e acessos"
-        },
-        {
-          "title": "Configuração Geral",
-          "description": "Gestão de empresas, entidades e projetos"
-        }
-      ]
-    }
+  "home": {
+    "empty": "Nenhum resultado encontrado",
+    "menu": [
+      {
+        "title": "Trabalhos",
+        "description": "Gestão de contadores de água",
+        "id": "1",
+        "label": "Lavorazioni"
+      },
+      {
+        "title": "Cargas",
+        "description": "Gestão de cargas",
+        "id": "2",
+        "label": "Carichi"
+      },
+      {
+        "title": "Operadores",
+        "description": "Gestão de leitores",
+        "id": "3",
+        "label": "Operatori"
+      },
+      {
+        "title": "Visitas",
+        "description": "Gestão de leitores",
+        "id": "4",
+        "label": "Visite"
+      },
+      {
+        "title": "Arquivamento",
+        "description": "Gestão de documentos",
+        "id": "5",
+        "label": "Archiviazione"
+      },
+      {
+        "title": "Usuarios",
+        "description": "Gestão de usuários e acessos",
+        "id": "6",
+        "label": "Utenze"
+      },
+      {
+        "title": "Configuracao Geral",
+        "description": "Gestão de empresas, entidades e projetos",
+        "id": "7",
+        "lable": "Configurazione Generale"
+      }
+    ]
+  },
+  "lavorazioni": {
+    "empty": "Nenhum resultado encontrado",
+    "menu": [
+      {
+        "title": "Importação de Dados",
+        "description": "Gestão de medidores de água",
+        "id": "a",
+        "path": "/dettagli/lavorazioni/a"
+      },
+      {
+        "title": "Estado de Progresso",
+        "description": "Gestão de medidores de água",
+        "id": "b",
+        "path": "/dettagli/lavorazioni/a2"
+      },
+      {
+        "title": "Exportação de Dados",
+        "description": "Gestão de medidores de água",
+        "id": "c",
+        "path": "/dettagli/lavorazioni/a3"
+      }
+    ]
+  },
+
+  "carichi": {
+    "empty": "Nenhum resultado encontrado",
+    "menu": [
+      {
+        "title": "Criar Cargas",
+        "description": "Conteúdo detalhado B1",
+        "id": "a",
+        "path": "/dettagli/carichi/b1"
+      },
+      {
+        "title": "Atribuir Cargas",
+        "description": "Conteúdo detalhado B2",
+        "id": "b",
+        "path": "/dettagli/carichi/b2"
+      },
+      {
+        "title": "Editar Cargas",
+        "description": "Conteúdo detalhado B2",
+        "id": "c",
+        "path": "/dettagli/carichi/b2"
+      },
+      {
+        "title": "Estado de Progresso",
+        "description": "Conteúdo detalhado B2",
+        "id": "d",
+        "path": "/dettagli/carichi/b2"
+      }
+    ]
+  },
+  "operatori": {
+    "empty": "Nenhum resultado encontrado",
+    "menu": [
+      {
+        "title": "Funções",
+        "description": "Conteúdo detalhado C1",
+        "id": "a",
+        "path": "/dettagli/operatori/ruoli"
+      },
+      {
+        "title": "Lista de Operadores",
+        "description": "Lista de todos os Operadores",
+        "id": "b",
+        "path": "/dettagli/operatori/lista-operatori"
+      },
+      {
+        "title": "Operadores por Projeto",
+        "description": "Lista de todos os Operadores",
+        "id": "c",
+        "path": "/dettagli/operatori"
+      },
+      {
+        "title": "Contratos",
+        "description": "Lista de todos os Operadores",
+        "id": "d",
+        "path": "/dettagli/operatori/contratti"
+      }
+    ]
+  },
+
+  "visite": {
+    "empty": "Nenhum resultado encontrado",
+    "menu": [
+      {
+        "title": "Visualizar",
+        "description": "Conteúdo detalhado B1",
+        "id": "a",
+        "path": "/dettagli/carichi/b1"
+      },
+      {
+        "title": "Histórico",
+        "description": "Conteúdo detalhado B2",
+        "id": "b",
+        "path": "/dettagli/carichi/b2"
+      },
+      {
+        "title": "Extra",
+        "description": "Conteúdo detalhado B2",
+        "id": "c",
+        "path": "/dettagli/carichi/b2"
+      }
+    ]
+  },
+
+  "utenze": {
+    "empty": "Nenhum resultado encontrado",
+    "menu": [
+      {
+        "title": "Detalhe",
+        "description": "Conteúdo detalhado B1",
+        "id": "a",
+        "path": "/dettagli/carichi/b1"
+      },
+      {
+        "title": "Compromissos",
+        "description": "Conteúdo detalhado B2",
+        "id": "b",
+        "path":"/dettagli/carichi/b2"
+      }
+    ]
+  },
+
+  "configurazione-generale": {
+    "empty": "Nenhum resultado encontrado",
+    "menu": [
+      {
+        "title": "Empresas de Leitura",
+        "description": "Conteúdo detalhado C1",
+        "id": "a",
+        "path": "/dettagli/configurazione-generale/aziende"
+      },
+      {
+        "title": "Entidades e Projetos",
+        "description": "Lista de todos os Operadores",
+        "id": "b",
+        "path": "dettagli/configurazione-generale/enti"
+      }
+    ]
+  },
+
+  "bottoni": {
+    "empty": "cancelar",
+    "menu": [
+      {
+        "title": "Voltar"
+      }
+    ]
   }
-  
+}
