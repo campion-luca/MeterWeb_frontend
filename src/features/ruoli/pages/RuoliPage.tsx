@@ -4,7 +4,7 @@ import type { ColumnsType } from 'antd/es/table';
 import axios from 'axios';
 import { UserOutlined } from '@ant-design/icons';
 import ButtonBack from '../../../components/Button/ButtonBack';
-
+import { getRoles } from '../api/ruoliApi';
 interface Role {
   role_id: number;
   role_name: string;
@@ -34,8 +34,8 @@ const RuoliPage = () => {
     const fetchRoles = async () => {
       setLoading(true);
       try {
-        const res = await axios.get(`${import.meta.env.VITE_API_URL}/roles`);
-        setRoles(res.data);
+        const res = await getRoles();
+        setRoles(res);
       } catch (err) {
         message.error('Errore durante il caricamento dei ruoli');
       } finally {
@@ -45,6 +45,7 @@ const RuoliPage = () => {
 
     fetchRoles();
   }, []);
+
 
   const columns: ColumnsType<Role> = [
     {

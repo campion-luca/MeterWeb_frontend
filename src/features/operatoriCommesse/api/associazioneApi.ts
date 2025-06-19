@@ -1,3 +1,4 @@
+
 import client from '../../../api/client';
 
 export const associateOperatorToProcurement = async ({
@@ -7,5 +8,8 @@ export const associateOperatorToProcurement = async ({
   operatorId: number;
   procurementId: number;
 }) => {
-  return await client.post('/operators-procurements', { operatorId, procurementId });
+  return await client.post('/operators-procurements', {
+    operatorId,
+    procurementId,
+  });
 };

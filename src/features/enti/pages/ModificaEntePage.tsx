@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { Card, Spin, Typography, message, Alert } from 'antd';
+import { Card, Spin, message, Alert } from 'antd';
 import EntityForm, { type EntityFormValues } from '../components/EntityForm';
 import { getEntityById, updateEntity } from '../api/entitiesApi';
 import { getCompanies, type Company } from '../../configGenerale/api/companiesAPi';

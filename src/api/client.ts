@@ -7,16 +7,12 @@ const client = axios.create({
   },
 });
 
-
-// 🔁 Interceptor per aggiungere x-tenant-id
 client.interceptors.request.use((config) => {
-  const tenantId = localStorage.getItem("tenant_id");
-  if (tenantId) {
-    config.headers['x-tenant-id'] = tenantId;
+  const token = sessionStorage.getItem("token");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
-}, (error) => {
-  return Promise.reject(error);
-});
+}, (error) => Promise.reject(error));
 
 export default client;
