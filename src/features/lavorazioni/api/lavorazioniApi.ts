@@ -1,10 +1,6 @@
-import axios from 'axios';
+import client from '../../../api/client';
 
-export const getLavorazioni = async (token: string) => {
-  const res = await axios.get(`${import.meta.env.VITE_API_URL}/works`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+export const getLavorazioni = async () => {
+  const res = await client.get('/works');
   return res.data;
 };
