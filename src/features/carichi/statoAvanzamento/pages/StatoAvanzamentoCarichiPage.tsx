@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Card, List, Typography, Divider, Spin, message } from 'antd';
-import { getLavorazioni } from '../../lavorazioni/api/lavorazioniApi';
+import { getLavorazioni } from '../../../lavorazioni/api/lavorazioniApi';
 import { getCarichiPerLavorazione } from '../api/carichiApi';
-import { useAuth } from '../../../providers/AuthProvider';
+import { useAuth } from '../../../../providers/AuthProvider';
 import TabellaCarichi from '../components/TabellaCarichi';
-import type { Lavorazione } from '../../../types/lavorazione';
-import ButtonBack from '../../../components/Button/ButtonBack';
+import type { Lavorazione } from '../../../../types/lavorazione';
+import ButtonBack from '../../../../components/Button/ButtonBack';
 
 const StatoAvanzamentoCarichiPage = () => {
   const { token } = useAuth();
@@ -19,7 +19,7 @@ const StatoAvanzamentoCarichiPage = () => {
     const fetchLavorazioni = async () => {
       try {
         if (!token) return;
-        const data = await getLavorazioni(token);
+        const data = await getLavorazioni();
         setLavorazioni(data.filter((lav: Lavorazione) => lav.is_active));
       } catch {
         message.error('Errore nel caricamento delle lavorazioni');
