@@ -20,6 +20,7 @@ import Associazione from '../features/operatoriCommesse/pages/Associazione'
 import TeleletturePage from '../features/visite/teleletture/pages/TeleletturePage'
 import ListaLavorazioniPage from '../features/lavorazioni/pages/ListaLavorazioniPage';
 import StatoAvanzamentoCarichiPage from '../features/carichi/pages/StatoAvanzamentoCarichiPage';
+import PaginaAssegnazioneCarichi from '../features/carichi/assegnazioneCarichi/pages/PaginaAssegnazioneCarichi';
 
 
 const AppRoutes = () => (
@@ -51,6 +52,7 @@ const AppRoutes = () => (
       <Route path='/dettagli/visite/teleletture' element={<TeleletturePage />}/>
       <Route path='/dettagli/lavorazioni/lista' element={<ListaLavorazioniPage />}/>
       <Route path='/dettagli/carichi/statoavanzamento' element={<StatoAvanzamentoCarichiPage/>}/>
+      <Route path='/dettagli/carichi/assegnazioneC' element={<PaginaAssegnazioneCarichi/>}/>
       {/* Altre pagine per ogni dettaglio specifico */}
     </Route>
   </Routes>

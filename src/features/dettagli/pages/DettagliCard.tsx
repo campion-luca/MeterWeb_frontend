@@ -11,7 +11,7 @@ const contenutiPerTitle: Record<string, Array<{ id: string; title: string; descr
   ],
   carichi: [
     { id: 'a', title: 'Creazione Carichi', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
-    { id: 'b', title: 'Assegnazione Carichi', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
+    { id: 'b', title: 'Assegnazione Carichi', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/assegnazioneC' },
     { id: 'c', title: 'Modifica Carichi', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
     { id: 'd', title: 'Stato Avanzamento', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/statoavanzamento' },
   ],
