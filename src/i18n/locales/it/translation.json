@@ -42,7 +42,7 @@
         "title": "Configurazione Generale",
         "description": "Gestione aziende, enti e commesse",
         "id": "7",
-        "lable": "Configurazione Generale"
+        "label": "Configurazione Generale"
       }
     ]
   },
@@ -60,13 +60,19 @@
         "title": "Stato Avanzamento",
         "description": "Gestione contatori acqua",
         "id": "b",
-        "path": "/dettagli/lavorazioni/a2"
+        "path": "/dettagli/lavorazioni/lista"
       },
       {
         "title": "Esportazione Dati",
         "description": "Gestione contatori acqua",
         "id": "c",
         "path": "/dettagli/lavorazioni/a3"
+      },
+      { 
+        "title": "Storico Lavorazioni", 
+        "description": "Contenuto di dettaglio A2", 
+        "id": "d", 
+        "path": "/dettagli/lavorazioni/a4" 
       }
     ]
   },
@@ -84,7 +90,7 @@
         "title": "Assegnazione Carichi",
         "description": "Contenuto di dettaglio B2",
         "id": "b",
-        "path": "/dettagli/carichi/b2"
+        "path": "/dettagli/carichi/assegnazioneC"
       },
       {
         "title": "Modifica Carichi",
@@ -96,7 +102,7 @@
         "title": "Stato Avanzamento",
         "description": "Contenuto di dettaglio B2",
         "id": "d",
-        "path": "/dettagli/carichi/b2"
+        "path": "/dettagli/carichi/statoavanzamento"
       }
     ]
   },
@@ -120,7 +126,7 @@
         "title": "Operatori per Commessa",
         "description": "Lista di tutti gli Operatori",
         "id": "c",
-        "path": "/dettagli/operatori"
+        "path": "/dettagli/operatori/associazione"
       },
       {
         "title": "Contratti",
@@ -151,7 +157,13 @@
         "description": "Contenuto di dettaglio B2",
         "id": "c",
         "path": "/dettagli/carichi/b2"
-      }
+      },
+      { 
+        "title": "Teleletture", 
+        "description": "Contenuto di dettaglio B2", 
+        "id": "d", 
+      "path": "/dettagli/visite/teleletture" 
+    }
     ]
   },
 
@@ -186,7 +198,7 @@
         "title": "Enti E Commesse",
         "description": "Lista di tutti gli Operatori",
         "id": "b",
-        "path": "dettagli/configurazione-generale/enti"
+        "path": "/dettagli/configurazione-generale/enti"
       }
     ]
   },

@@ -42,7 +42,7 @@
         "title": "Configuracao Geral",
         "description": "Gestão de empresas, entidades e projetos",
         "id": "7",
-        "lable": "Configurazione Generale"
+        "label": "Configurazione Generale"
       }
     ]
   },
@@ -59,13 +59,19 @@
         "title": "Estado de Progresso",
         "description": "Gestão de medidores de água",
         "id": "b",
-        "path": "/dettagli/lavorazioni/a2"
+        "path": "/dettagli/lavorazioni/lista"
       },
       {
         "title": "Exportação de Dados",
         "description": "Gestão de medidores de água",
         "id": "c",
         "path": "/dettagli/lavorazioni/a3"
+      },
+      { 
+        "title": "Storico Lavorazioni", 
+        "description": "Contenuto di dettaglio A2", 
+        "id": "d", 
+        "path": "/dettagli/lavorazioni/a4" 
       }
     ]
   },
@@ -83,7 +89,7 @@
         "title": "Atribuir Cargas",
         "description": "Conteúdo detalhado B2",
         "id": "b",
-        "path": "/dettagli/carichi/b2"
+        "path": "/dettagli/carichi/assegnazioneC"
       },
       {
         "title": "Editar Cargas",
@@ -95,7 +101,7 @@
         "title": "Estado de Progresso",
         "description": "Conteúdo detalhado B2",
         "id": "d",
-        "path": "/dettagli/carichi/b2"
+        "path": "/dettagli/carichi/statoavanzamento"
       }
     ]
   },
@@ -118,7 +124,7 @@
         "title": "Operadores por Projeto",
         "description": "Lista de todos os Operadores",
         "id": "c",
-        "path": "/dettagli/operatori"
+        "path": "/dettagli/operatori/associazione"
       },
       {
         "title": "Contratos",
@@ -149,7 +155,13 @@
         "description": "Conteúdo detalhado B2",
         "id": "c",
         "path": "/dettagli/carichi/b2"
-      }
+      },
+      { 
+        "title": "Telelecturas", 
+        "description": "Contenuto di dettaglio B2", 
+        "id": "d", 
+      "path": "/dettagli/visite/teleletture" 
+    }
     ]
   },
 

@@ -60,13 +60,19 @@
         "title": "Progress Status",
         "description": "Water meter management",
         "id": "b",
-        "path": "/dettagli/lavorazioni/a2"
+        "path": "/dettagli/lavorazioni/lista"
       },
       {
         "title": "Data Export",
         "description": "Water meter management",
         "id": "c",
         "path": "/dettagli/lavorazioni/a3"
+      },
+      { 
+        "title": "Storico Lavorazioni", 
+        "description": "Contenuto di dettaglio A2", 
+        "id": "d", 
+        "path": "/dettagli/lavorazioni/a4" 
       }
     ]
   },
@@ -84,7 +90,7 @@
         "title": "Assign Loads",
         "description": "Detail content B2",
         "id": "b",
-        "path": "/dettagli/carichi/b2"
+        "path": "/dettagli/carichi/assegnazioneC"
       },
       {
         "title": "Edit Loads",
@@ -96,7 +102,7 @@
         "title": "Progress Status",
         "description": "Detail content B2",
         "id": "d",
-        "path": "/dettagli/carichi/b2"
+        "path": "/dettagli/carichi/statoavanzamento"
       }
     ]
   },
@@ -119,7 +125,7 @@
         "title": "Operators by Job",
         "description": "List of all Operators",
         "id": "c",
-        "path": "/dettagli/operatori"
+        "path": "/dettagli/operatori/associazione"
       },
       {
         "title": "Contracts",
@@ -150,7 +156,13 @@
         "description": "Detail content B2",
         "id": "c",
         "path": "/dettagli/carichi/b2"
-      }
+      },
+      { 
+        "title": "Smart Views", 
+        "description": "Contenuto di dettaglio B2", 
+        "id": "d", 
+      "path": "/dettagli/visite/teleletture" 
+    }
     ]
   },
 
