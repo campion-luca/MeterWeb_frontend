@@ -1,26 +1,43 @@
 import { Typography } from 'antd';
 import ButtonBackHome from '../../../components/Button/ButtonBackHome';
+import { useTranslation } from 'react-i18next';
+import { useEffect } from 'react';
 
 interface PageHeaderDettaglioProps {
   title: string;
 }
 
-const formatTitle = (title: string) => {
-  // Rimuove trattini e mette in maiuscolo le iniziali
-  return title
-    .split('-')
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-};
-
 const PageHeaderDettaglio = ({ title }: PageHeaderDettaglioProps) => {
+
+  const { t } = useTranslation();
+
+  const rawMenu = t('bottoni.menu', { returnObjects: true });
+
+  const itemsWithNavigation = Array.isArray(rawMenu)
+    ? rawMenu.map((item: any) => ({
+        ...item,
+      }))
+    : [];
+
+    // ARRIVA 1 STEP IN RITARDO A MENO DI CARICAMENTO DELLA PAGINA
+    useEffect(()=>{
+      console.log('USE EFFECT CAMBIO TITOLO ANDATO')
+    }, [localStorage.getItem('itemTitle')]);
+
   return (
     <div style={{ display: 'flex', alignItems: 'center', marginBottom: 24 }}>
-      <ButtonBackHome danger  text='Torna alla Home' />
-      <Typography.Title level={2} style={{ flexGrow: 1, textAlign: 'center', margin: 0, fontWeight: 700 }}>
-        Dettaglio: {formatTitle(title)}
+ 
+      {itemsWithNavigation[0] && (
+        <ButtonBackHome danger text={itemsWithNavigation[0].title} />
+      )}
+
+      <Typography.Title
+        level={2}
+        style={{ flexGrow: 1, textAlign: 'center', margin: 0, fontWeight: 700 }}
+      >
+        Dettaglio: {(title)}
       </Typography.Title>
-      {/* Placeholder per bilanciare lo spazio del button a destra */}
+
       <div style={{ width: 32 }} />
     </div>
   );

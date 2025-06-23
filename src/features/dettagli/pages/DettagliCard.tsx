@@ -1,59 +1,76 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { Typography, Row, Col, Card } from 'antd';
 import PageHeaderDettaglio from '../components/PageHeaderDettaglio';
+import { useTranslation } from 'react-i18next';
+import { useEffect, useRef } from 'react';
 
-const contenutiPerTitle: Record<string, Array<{ id: string; title: string; description: string; path: string }>> = {
-  lavorazioni: [
-    { id: 'a', title: 'Importazione Dati', description: 'Contenuto di dettaglio A1', path: '/dettagli/lavorazioni/a' },
-    { id: 'b', title: 'Stato Avanzamento', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/lista' },
-    { id: 'c', title: 'Esportazione Dati', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a3' },
-    { id: 'd', title: 'Storico Lavorazioni', description: 'Contenuto di dettaglio A2', path: '/dettagli/lavorazioni/a4' },
-  ],
-  carichi: [
-    { id: 'a', title: 'Creazione Carichi', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
-    { id: 'b', title: 'Assegnazione Carichi', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/assegnazioneC' },
-    { id: 'c', title: 'Modifica Carichi', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
-    { id: 'd', title: 'Stato Avanzamento', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/statoavanzamento' },
-  ],
-  visite:[
-    { id: 'a', title: 'Visualizza', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
-    { id: 'b', title: 'Storico Visite', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
-    { id: 'c', title: 'Extra', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
-    { id: 'c', title: 'Teleletture', description: 'Contenuto di dettaglio B2', path: '/dettagli/visite/teleletture' },
-  ],
-  utenze:[
-    { id: 'a', title: 'Dettaglio', description: 'Contenuto di dettaglio B1', path: '/dettagli/carichi/b1' },
-    { id: 'b', title: 'Appuntamenti', description: 'Contenuto di dettaglio B2', path: '/dettagli/carichi/b2' },
-  ],
-  operatori: [
-    { id: 'a', title: 'Ruoli', description: 'Lista e descrizione dei ruoli', path: '/dettagli/operatori/ruoli' },
-    { id: 'b', title: 'Lista Operatori', description: 'Lista tutti gli operatori, crea, modifica ed elimina gli operatori', path: '/dettagli/operatori/lista-operatori' },
-    { id: 'c', title: 'Operatori Per Commessa', description: 'Lista di tutti gli operatori', path: '/dettagli/operatori/associazione'},
-    { id: 'd', title: 'Contratti', description: 'Lista di tutti i contratti, crea, modifica ed elimina i contratti', path: '/dettagli/operatori/contratti'}
-  ],
-  "configurazione-generale": [
-    { id: 'a', title: 'Adiende Di Lettura', description: 'Lista, creazione, modifica ed elimina delle aziende di lettura', path: '/dettagli/configurazione-generale/aziende' },
-    { id: 'b', title: 'Enti E Commesse', description: 'Lista di tutti gli Operatori', path: '/dettagli/configurazione-generale/enti' }
-  ]
-  };
-  
+
   const DettagliCard = () => {
-    const { title } = useParams<{ title: string }>();
+
+    interface MenuItem {
+    title: string;
+    description: string;
+    id: string;
+    label: string;
+    }
+
+    const { title } = useParams<{ title: string }>(); // il "title" lo prende direttamente dal path in cui sono, quindi sempre italiano!!
     const navigate = useNavigate();
-  
-    const contenuti = contenutiPerTitle[title?.toLowerCase() || ''] || [];
-  
+
     const handleCardClick = (path: string) => {
-      navigate(path);
+    navigate(path);
     };
-  
+
+    const { t , i18n } = useTranslation();
+    const rawMenu = t(`${title}.menu`, { returnObjects: true });  // ricevo le sotto cards del title tipo "lavorazioni" e ricevo le sue cards
+    
+  // MAPPING -----------------------------------------------------------------------
+    const itemsWithNavigation = Array.isArray(rawMenu)
+    ? rawMenu.map((item: any, index: number) => ({
+    ...item,
+    key: index,
+  }))
+  : [];
+  //-----------------------------------------------------------------------
+    const isFirstRun = useRef(true);
+
+    // USE EFFECT LISTENER --------------------------------------------------
+      useEffect(() => {
+      if (isFirstRun.current) {  // component did mount OFF
+      isFirstRun.current = false;
+      return;
+    }
+      const handleLanguageChange = () => {
+      const itemVerify = localStorage.getItem('itemId');
+      if (itemVerify !== null) {
+        const itemIdNum = Number(itemVerify);
+        const updatedMenu = i18n.t('home.menu', { returnObjects: true }) as MenuItem[];
+        const itemFinale = updatedMenu[itemIdNum - 1]?.title;
+
+        if (itemFinale) {
+          localStorage.setItem('itemTitle', itemFinale);
+          console.log('LINGUA CAMBIATA, TITLE CAMBIATO', itemFinale);
+        }
+      }
+    };
+
+    i18n.on('languageChanged', handleLanguageChange);
+
+    return () => {
+      i18n.off('languageChanged', handleLanguageChange); // pulizia
+    };
+  }, [i18n]);
+// ----------------------------------------------------------------------
+
     return (
-      <div style={{ padding: 24 }}>
-        <PageHeaderDettaglio title={title || ''} />
+    
+    <div style={{ padding: 24 }}>
+        <PageHeaderDettaglio title={localStorage.getItem('itemTitle') || ''} /> 
   
-        {contenuti.length > 0 ? (
+  
+        {itemsWithNavigation.length > 0 ? (
           <Row gutter={[16, 16]}>
-            {contenuti.map((item) => (
+            {itemsWithNavigation.map((item) => (
               <Col key={item.id} xs={24} sm={12} md={8}>
                 <Card
                   hoverable

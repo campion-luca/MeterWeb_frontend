@@ -27,29 +27,27 @@ const Home = () => {
   ];
 
   const rawMenu = t('home.menu', { returnObjects: true });
+  console.log('RAW MENU CHE VIENE MAPPATO - test', rawMenu);
 
-  const itemsWithNavigation = Array.isArray(rawMenu)
-    ? rawMenu.map((item: any, index: number) => ({
-        ...item,
-        image: images[index],
-        onClick: () =>
-          navigate(
-            `/dettagli/${item.title
-              .toLowerCase()
-              .replace(/\s+/g, '-')
-              .replace(/[àèéìòù]/g, (c) =>
-                ({
-                  à: 'a',
-                  è: 'e',
-                  é: 'e',
-                  ì: 'i',
-                  ò: 'o',
-                  ù: 'u',
-                }[c])
-              )}`
-          ),
-      }))
-    : [];
+
+  // ------------------------------------------------------------
+const itemsWithNavigation = Array.isArray(rawMenu)
+  ? rawMenu.map((item: any, index: number) => ({
+      ...item,
+      key: index,
+      image: images?.[index] ?? 'defaultImage.jpg',
+      onClick: () =>
+        navigate(
+          `/dettagli/${(item.label ?? 'senza-titolo')
+            .toLowerCase()
+            .replace(/\s+/g, '-')
+            .replace(/[àèéìòù]/g, (c: string) =>
+              ({ à: 'a', è: 'e', é: 'e', ì: 'i', ò: 'o', ù: 'u' } as Record<string, string>)[c]
+            )}`
+        ),
+    }))
+  : [];
+    // ------------------------------------------------------------
 
   return (
     <Content
