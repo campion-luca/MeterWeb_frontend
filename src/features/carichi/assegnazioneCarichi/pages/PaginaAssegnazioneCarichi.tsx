@@ -5,6 +5,7 @@ import { CartolinaCarico } from '../components/CartolinaCarico';
 import { OperatoreTrascinabile } from '../components/OperatoreTrascinabile';
 import { assegnaOperatoreACarico } from '../api/carichiApi';
 import { useState } from 'react';
+import ButtonBack from '../../../../components/Button/ButtonBack';
 
 const PaginaAssegnazioneCarichi = () => {
   const {
@@ -70,6 +71,7 @@ const PaginaAssegnazioneCarichi = () => {
 
   return (
     <div style={{ padding: 24 }}>
+      <ButtonBack danger />
       <Typography.Title level={3}>🚚 Assegna Carichi</Typography.Title>
       <Select
         placeholder="Seleziona Lavorazione"
